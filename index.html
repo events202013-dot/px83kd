@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Event map on your phone</title>
+<meta name="claude:search" content="Phone version of an illustrated event booth map in English, Chinese, Malay and Tamil. Visitors choose where they are and which booth they want, and see a dotted walking route, booth details and a list of all booths. Pastel poster look with a flowering tree. Also called a mobile venue map or wayfinding page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#A9E2FA">
+<link rel="stylesheet" href="phone.css?v=10"><link rel="stylesheet" href="map.css?v=10">
+<style>
+html{background:#EFC9E2;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100%;color:var(--ink);font:500 17px/1.45 MapBody,MapBodySC,"PingFang SC","Noto Sans SC",sans-serif;background:linear-gradient(180deg,#A9E2FA 0,#DCD0F0 330px,#F4C3E2 1100px,#F5CDBE 100%);overflow-x:hidden}
+button,select{font:inherit;color:inherit}button{cursor:pointer}
+[hidden]{display:none!important}
+header{position:relative;max-width:560px;margin:auto}
+header img{display:block;width:100%;height:min(48vw,270px);object-fit:cover;object-position:50% 42%;-webkit-mask:linear-gradient(#000 88%,transparent),linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(#000 88%,transparent),linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
+main{max-width:980px;margin:auto;padding:0 0 110px}
+h1,h2{margin:0;font-family:MapDisplay,MapSerifSC,serif;font-weight:400;color:var(--plum);line-height:1.1}:lang(zh) h1,:lang(zh) h2{font-weight:900}
+.box{margin:0 16px;background:#FFFAF3;border:3px solid var(--ink);border-radius:6px;box-shadow:0 6px 0 var(--plum)}
+#trip{padding:10px;position:relative}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two>*{display:grid;grid-template-columns:26px minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:8px;min-height:92px;padding:7px 8px 0;text-align:left;background:#fff;border:2.5px solid var(--ink);border-radius:6px;box-shadow:0 4px 0 var(--plum);font:700 18px/1.1 MapCond,MapCondSC,sans-serif;overflow:hidden;transition:background .2s}
+button:active>.act{filter:brightness(1.25)}
+.two>.wait{background:#FFE08A;outline:3px solid var(--hot)}
+.two svg.pn{width:26px;height:34px;grid-row:1/3;margin-top:2px}.two small{font-size:15px;color:#6B4B7A}.two .nm{margin:1px 0 6px;min-height:2.2em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}.two .no{color:#6B4B7A}
+.act{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:5px;min-height:30px;margin:0 -8px;padding:4px 6px;background:var(--plum);color:#fff;font-size:16px;line-height:1.1;text-align:center}
+.act svg{flex:none;width:19px;height:19px}.wait>.act{background:#C71C59}
+#say{margin:10px 2px 2px;font:700 20px/1.2 MapCond,MapCondSC,sans-serif;color:#B3184F}#gps{margin-top:10px;width:100%}
+.bt{min-height:48px;padding:8px 16px;background:#FFD35C;border:3px solid var(--ink);border-radius:6px;box-shadow:0 4px 0 var(--plum);font:700 19px/1.1 MapCond,MapCondSC,sans-serif}.bt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--plum)}
+.hot{background:var(--hot);color:#fff}
+#mapbox{position:relative;margin:18px 0 22px}
+#scr{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding:4px 0 10px}
+#map{display:block;height:auto}
+#tools{display:flex;gap:10px;margin:4px 16px 0}#arr{flex:1}#tools .bt{min-height:52px}
+#sw{display:flex;align-items:center;justify-content:center;gap:10px;width:fit-content;max-width:calc(100% - 32px);margin:0 auto 8px;padding:7px 14px;background:var(--plum);color:#fff;border-radius:6px;font:700 18px/1.15 MapCond,MapCondSC,sans-serif;text-align:center}
+#sw svg{flex:none;width:24px;height:18px;fill:none;stroke:#FFD35C;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}#sw svg:first-child{animation:nl 1.6s ease-in-out infinite}#sw svg:last-child{animation:nr 1.6s ease-in-out infinite}#sw.done svg{animation:none}
+@keyframes nl{50%{transform:translateX(-5px)}}@keyframes nr{50%{transform:translateX(5px)}}:lang(ta) #sw{font-size:16px;line-height:1.3}
+#scr.look{animation:look 1.1s ease-in-out 2}@keyframes look{50%{box-shadow:inset 0 0 0 5px var(--hot)}}
+#next{margin:20px 16px 0}#next h2{font-size:23px;margin:0 0 10px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px}.chips>*{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;gap:4px;text-align:left;min-height:64px;padding:5px 8px 5px 3px;border:2.5px solid var(--ink);border-radius:5px;box-shadow:0 3px 0 var(--plum);font:700 18px/1.1 MapCond,MapCondSC,sans-serif}
+.chips svg{width:62px;height:50px}#list em{font-style:normal;color:#1F6B57;display:block;font-size:15px}
+#card{padding:14px;margin-top:18px;margin-bottom:24px}#all{padding-top:18px}
+.pc{height:170px;border:3px solid var(--ink);border-radius:4px;overflow:hidden}.pc svg{display:block;width:100%;height:100%}
+.zn .chip{font-size:17px;padding:4px 10px;margin-top:14px}.zn+h2{margin-top:8px!important}
+.sub{margin:0 0 8px;font:700 19px/1.25 MapCond,MapCondSC,sans-serif;color:#6B2A7A;display:flex;flex-wrap:wrap;gap:0 12px;align-items:center}.sub .by{display:inline-flex;align-items:center;gap:6px}.sub img{height:34px}
+#list h3{grid-column:1/-1;margin:14px 0 0;padding:8px 12px 9px;border-radius:5px;color:#fff;font:700 20px/1.15 MapCond,MapCondSC,sans-serif}
+#card h2,#sheet h2{font-size:30px;margin:14px 0 6px}.about{margin:0 0 14px}
+.fact{margin:0 0 16px;padding:10px 12px;background:#FFE9A8;border:2.500px solid var(--ink);border-radius:4px;font-size:16px}.know{font:700 19px/1.2 MapCond,MapCondSC,sans-serif;color:#B3184F}.fact p{margin:2px 0 4px}.src{font-size:13px;color:#5F3A6C}
+#all{margin:0 16px}#all h2{font-size:27px;margin:0 0 12px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+#list button{display:grid;grid-template-rows:92px auto;gap:6px;padding:8px 8px 10px;border:3px solid var(--ink);border-radius:6px;box-shadow:0 4px 0 var(--plum);font:700 18px/1.1 MapCond,MapCondSC,sans-serif}#list button[aria-pressed=true]{outline:4px solid var(--hot)}
+#list svg{width:100%;height:92px}#list span{align-self:center}
+#out{margin:28px 16px 0;font-size:16px}#out a{display:inline-flex;align-items:center;margin-top:8px;text-decoration:none;color:inherit}
+#guide:not([hidden])~#lang,body:has(#guide:not([hidden])) #lang{visibility:hidden}#lang{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;width:min(94vw,400px);height:54px}
+#ai{margin:14px 16px 0;padding:9px 12px;font-size:14px;line-height:1.35;background:#FFFAF3;border:2px solid var(--ink);border-radius:5px}:lang(ta) h2{line-height:1.3}:lang(ta) .bt{font-size:16px;padding:6px 10px}:lang(ta) #say{font-size:17px}:lang(ta) .bt,:lang(ta) #say,:lang(ta) .two>*{line-height:1.3}:lang(ta) .two small{font-size:13px}:lang(ta) .two .nm{font-size:15px;-webkit-line-clamp:3}:lang(ta) .act{font-size:13px;line-height:1.25}:lang(ta) #list button,:lang(ta) .chips>*{grid-template-columns:48px minmax(0,1fr);font-size:13.5px;line-height:1.25}:lang(ta) .chips svg{width:48px}:lang(ta) #list button{font-size:15px;line-height:1.3;overflow-wrap:anywhere}:lang(ta) #card h2,:lang(ta) #sheet h2{font-size:min(6vw,25px)}
+#pop{position:fixed;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;padding:44px 24px;background:#3B104673;animation:fade .2s}
+#sheet{position:relative;width:min(100%,400px);max-height:100%;overflow:auto;background:#FFFAF3;border:3px solid var(--ink);border-radius:12px;box-shadow:0 7px 0 var(--plum);padding:12px 14px 0;animation:up .24s cubic-bezier(.2,.9,.3,1)}
+#sheet .pc{height:min(160px,22vh)}#sheet h2{font-size:26px}#px{position:absolute;right:19px;top:17px;z-index:1;width:48px;height:48px;padding:11px;background:#FFFAF3;border:3px solid var(--ink);border-radius:50%}#px svg{display:block;width:100%;height:100%;stroke:var(--ink);stroke-width:5;stroke-linecap:round}
+#pb{position:sticky;bottom:0;display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin:0 -14px;padding:10px 14px 16px;background:#FFFAF3}#pb .bt{min-height:54px}#pb .one{grid-column:1/-1}:lang(ta) #pb{grid-template-columns:1fr 1fr}:lang(ta) #pb .bt{font-size:min(4vw,15px);padding:6px 4px}
+@keyframes fade{from{opacity:0}}@keyframes up{from{transform:scale(.9);opacity:0}}
+#gp{position:absolute;left:10px;right:10px;bottom:10px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:center;padding:10px;background:#FFFAF3;border:3px solid var(--ink);border-radius:10px;opacity:0;transform:translateY(26px);transition:opacity .25s,transform .3s}#stage[data-p="4"] #gp{opacity:1;transform:none}#gp svg{display:block;width:92px;height:74px;border-radius:5px}#gp strong{font:700 18px/1.15 MapCond,MapCondSC,sans-serif}#gp .bt{grid-column:1/-1;min-height:44px}
+#help{position:absolute;right:12px;top:12px;display:flex;align-items:center;gap:7px;min-height:44px;padding:5px 12px 5px 8px;background:#FFFAF3;border:2.5px solid var(--ink);border-radius:6px;box-shadow:0 3px 0 var(--plum);font:700 17px/1.1 MapCond,MapCondSC,sans-serif}
+#help b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--plum);color:#fff;font-size:17px}
+#guide{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:34px 22px;background:#3B104673}
+#gin{display:flex;flex-direction:column;width:min(100%,420px);max-height:100%;overflow:hidden;background:#FFFAF3;border:3px solid var(--ink);border-radius:12px;box-shadow:0 7px 0 var(--plum)}
+#gtop{flex:none;margin:0;padding:8px 12px 9px;background:var(--plum);color:#fff;text-align:center;font:700 22px/1.15 MapCond,MapCondSC,sans-serif}:lang(ta) #gtop{font-size:19px}
+#gmid{flex:1 1 auto;display:flex;flex-direction:column;overflow:auto;padding:10px 12px 4px}
+.langs{display:grid;grid-template-columns:repeat(4,1fr);background:#FFFAF3;border:3px solid var(--ink);border-radius:8px;box-shadow:0 5px 0 var(--plum);overflow:hidden}
+.langs button{margin:0;padding:0;border:0;background:none;font:700 18px/1 MapCond,MapCondSC,sans-serif}.langs button+button{border-left:3px solid var(--ink)}.langs button.on{background:var(--hot);color:#fff}
+#gl{flex:none;height:42px;border-width:2.5px;box-shadow:0 3px 0 var(--plum)}#gl button{font-size:17px}
+#guide h2{margin:14px 0 8px;font-size:25px;text-align:center}:lang(ta) #guide h2{font-size:19px}
+#stage{position:relative;flex:none}#stage .two,#stage .chips{pointer-events:none}
+#mini{display:block;width:100%;height:auto;max-height:34vh;max-height:34svh;margin-top:12px}#mini:first-child{margin:0 0 10px}#mini .wv{fill:none;stroke:var(--hot);stroke-width:3;opacity:0}#stage[data-p="2"] .wv{animation:wave 1.7s ease-out 2}#stage[data-p="2"] .wv+.wv{animation-delay:.4s}@keyframes wave{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(2.7)}}#mini text,.mt text{font-family:MapCond,MapCondSC,sans-serif;font-weight:700;text-anchor:middle;stroke:none}
+#mini .hl{fill:none;stroke:var(--hot);stroke-width:5;opacity:0;transition:opacity .25s}#mini .pin{opacity:0;transform:translateY(-26px);transition:opacity .2s,transform .35s cubic-bezier(.3,1.5,.6,1)}
+#mini .dots{fill:none;stroke-linecap:round;stroke-dasharray:0 13;opacity:0}#mini .rv{fill:none;stroke:#fff;stroke-width:26}
+#stage[data-p="2"] .pin,#stage[data-p="3"] .pin,#stage[data-p="4"] .pin,#stage[data-p="5"] .pin{opacity:1;transform:none}
+#stage[data-p="4"] .hl,#stage[data-p="5"] .hl{opacity:1}#stage[data-p="5"] .dots{opacity:1}
+#touch{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;opacity:0;pointer-events:none}#touch.go{animation:touch 1s ease-out}#touch svg{display:block;width:100%;height:100%;overflow:visible}
+#touch::before{content:'';position:absolute;inset:0;border:5px solid var(--hot);border-radius:50%;opacity:0}#touch.go::before{animation:rip 1s ease-out}
+@keyframes touch{0%{opacity:0;transform:scale(1.35)}25%,80%{opacity:1;transform:scale(1)}40%{opacity:1;transform:scale(.82)}100%{opacity:0;transform:scale(1)}}@keyframes rip{0%,35%{opacity:0;transform:scale(.7)}45%{opacity:1}100%{opacity:0;transform:scale(1.9)}}
+#stage .bt{display:grid;place-items:center;width:100%;text-align:center}#ga{min-height:52px}#stage h3{margin:16px 0 8px;font:400 22px/1.15 MapDisplay,MapSerifSC,serif;color:var(--plum)}:lang(zh) #stage h3{font-weight:900}
+#stage .chips>*{opacity:0;transform:scale(.8);transition:opacity .25s,transform .35s cubic-bezier(.3,1.4,.6,1)}#stage[data-p="2"] .chips>*{opacity:1;transform:none}#stage .chips>:nth-child(2){transition-delay:.18s}#stage .chips>:nth-child(3){transition-delay:.36s}#stage .chips>:nth-child(4){transition-delay:.54s}
+#steps{list-style:none;margin:12px 0 10px;padding:0;display:grid;gap:6px}#steps li{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:center;min-height:42px;padding:4px 10px 4px 5px;border-radius:6px;border:2.5px solid transparent;font:700 18px/1.2 MapCond,MapCondSC,sans-serif;transition:background .25s}
+#steps b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--plum);color:#fff;font-size:18px}#steps li.on{background:#FFE08A;border-color:var(--ink)}#steps li.on b{background:#C71C59}:lang(ta) #steps li{font-size:15px;line-height:1.35}
+@media(max-width:379px){.chips>*{grid-template-columns:50px minmax(0,1fr);font-size:16px}.chips svg{width:50px}}
+/* shorter screens: only the step that is playing, above the picture */
+@media(max-height:800px){#steps{order:-1}#steps.one li:not(.on){display:none}#steps.one li{min-height:58px}#gl{order:-3}#guide h2{order:-2;margin:12px 0 6px;font-size:23px}:lang(ta) #guide h2{font-size:18px}#steps{margin:0 0 8px}#steps.one li{min-height:54px}#stage h3{margin:10px 0 6px;font-size:19px}}
+@media(max-height:700px){#mini:first-child,#zt{display:none}#mini{max-height:29svh;margin-top:8px}#zl{gap:6px}#stage .two .nm{margin-bottom:3px}#gfoot{padding:8px 12px 11px}}
+@media(max-height:600px){#guide{padding:20px 18px}.zc svg{height:24px}}
+@media(max-height:770px){#zl .zc b{padding:2px 8px 3px;font-size:17px}#zl .zc svg{height:25px}#zl .zc span{padding-top:2px}#zl .zc i{font-size:15px;line-height:1.15;padding-bottom:3px}:lang(ta) #zl .zc b{font-size:13px}:lang(ta) #zl .zc i{font-size:12px;line-height:1.25}:lang(ta) #zt{display:none}}
+@media(max-height:600px){#guide h2{margin:8px 0 5px}#zl .zc svg{height:21px}}
+#guide .chips>*{grid-template-columns:48px minmax(0,1fr);font-size:16px}#guide .chips svg{width:48px}:lang(ta) #guide .chips>*{font-size:13px}:lang(ta) #steps li{font-size:14px}
+@media(max-width:379px){#guide .chips>*{grid-template-columns:40px minmax(0,1fr);font-size:14.5px;gap:2px}#guide .chips svg{width:40px}:lang(ta) #guide .chips>*{font-size:11.5px}:lang(ta) #gb.bt{font-size:12px;padding:6px 2px}}
+#zt{margin:0 0 10px;text-align:center;font:700 17px/1.25 MapCond,MapCondSC,sans-serif}:lang(ta) #zt{font-size:14px}
+#zl{display:grid;gap:8px}.zc{overflow:hidden;border:2.5px solid var(--ink);border-radius:7px;opacity:0;transform:translateY(14px);transition:opacity .3s,transform .35s cubic-bezier(.3,1.4,.6,1)}#stage[data-p="1"] .zc{opacity:1;transform:none}.zc:nth-child(2){transition-delay:.25s}.zc:nth-child(3){transition-delay:.5s}.zc:nth-child(4){transition-delay:.75s}
+.zc b{display:block;padding:4px 9px 5px;color:#fff;font:700 18px/1.15 MapCond,MapCondSC,sans-serif}:lang(ta) .zc b{font-size:14px;line-height:1.3}.zc span{display:flex;gap:2px;padding:3px 5px 0}.zc i{display:block;padding:0 9px 5px;font:700 16px/1.2 MapCond,MapCondSC,sans-serif}:lang(ta) .zc i{font-size:13px;line-height:1.3}.zc svg{flex:0 1 50px;width:50px;height:clamp(30px,5.4svh,46px)}
+#gfoot{flex:none;padding:10px 12px 14px;display:grid;grid-template-columns:1fr auto 1.5fr;gap:12px;align-items:center;background:#F9DCE6;border-top:3px solid var(--ink)}
+#gfoot .bt{min-height:48px;padding:6px 8px;font-size:18px}:lang(ta) #gfoot .bt{font-size:14px}#pgs{display:flex;gap:8px}#pgs i{width:12px;height:12px;border-radius:50%;border:2.5px solid var(--ink);background:#fff}#pgs i.on{background:var(--hot)}
+[tabindex="-1"]:focus{outline:none}:focus-visible{outline:4px solid #7B3FE4;outline-offset:2px}
+#cal{padding:16px;margin-top:16px}#cal ol{padding-left:20px}#cal textarea{width:100%;height:150px;font:13px/1.4 monospace}#cal button{margin:0 8px 10px 0}
+</style></head><body>
+<header><img src="top.jpg?v=10" alt="Celebrating our roots, shaping our future. 31 December 2026 to 1 January 2027. Our Tampines Hub."><button id="help" type="button"><b aria-hidden="true">?</b><span></span></button></header>
+<main>
+ <section id="cal" class="box" hidden></section>
+ <section id="trip" class="box">
+  <div class="two">
+   <button id="bf" type="button"><svg class="pn" viewBox="-32 -90 64 94" aria-hidden="true"><path d="M0,0C-9,-18 -31,-32 -31,-56a31 31 0 0 1 62 0C31,-32 9,-18 0,0Z" fill="#E5286B" stroke="#3B1046" stroke-width="5"/><circle cy="-56" r="13" fill="#FFF8EF"/></svg><small></small><span class="nm"></span><span class="act"><svg viewBox="-13 -19 30 38" aria-hidden="true"></svg><span></span></span></button>
+   <button id="bt" type="button"><svg class="pn" viewBox="-12 -90 64 94" aria-hidden="true"><path d="M-4,2V-86" stroke="#3B1046" stroke-width="8" stroke-linecap="round"/><path d="M0,-84H46L34,-63L46,-42H0Z" fill="#FFD35C" stroke="#3B1046" stroke-width="5" stroke-linejoin="round"/></svg><small></small><span class="nm"></span><span class="act"><svg viewBox="-13 -19 30 38" aria-hidden="true"></svg><span></span></span></button>
+  </div>
+  <p id="say" role="status"></p><button id="gps" class="bt" type="button" hidden></button>
+ </section>
+ <section id="mapbox"><p id="sw"></p><div id="scr"><svg id="map" viewBox="8 0 1904 984"></svg></div>
+  <div id="tools"><button id="arr" class="bt hot" type="button" hidden></button><button id="zoom" class="bt" type="button"></button></div>
+  <div id="next"><h2 id="nh"></h2><div id="chips" class="chips"></div></div></section>
+ <p id="ai"></p>
+ <section id="card" class="box" hidden aria-live="polite"></section>
+ <section id="all"><h2 id="lh"></h2><div id="list"></div></section>
+ <section id="out"><div id="g1"></div><a id="g2" class="bt" href="https://www.google.com/maps/dir/?api=1&amp;destination=Our%20Tampines%20Hub%2C%20Singapore"></a></section>
+</main>
+<div id="lang" class="langs" role="group" aria-label="Language / 语言 / Bahasa / மொழி"><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="zh" lang="zh-Hans">中文</button><button type="button" data-l="ms" lang="ms">Melayu</button><button type="button" data-l="ta" lang="ta">தமிழ்</button></div>
+<div id="pop" role="dialog" aria-modal="true" aria-labelledby="pn" hidden><div id="sheet"></div></div>
+<div id="guide" role="dialog" aria-modal="true" aria-labelledby="gh" hidden><div id="gin"><p id="gtop"></p><div id="gmid"><div id="gl" class="langs" role="group" aria-label="Language / 语言 / Bahasa / மொழி"><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="zh" lang="zh-Hans">中文</button><button type="button" data-l="ms" lang="ms">Melayu</button><button type="button" data-l="ta" lang="ta">தமிழ்</button></div><h2 id="gh" tabindex="-1"></h2><div id="stage"></div><ol id="steps"></ol></div><div id="gfoot"><button id="gb" class="bt" type="button"></button><span id="pgs" aria-hidden="true"><i></i><i></i><i></i></span><button id="gn" class="bt hot" type="button"></button></div></div></div>
+<script src="settings.js?v=10"></script><script src="words.js?v=10"></script><script src="map.js?v=10"></script>
+<script>
+/* All files must come from the same version. If a phone ends up with a mix (for example while an update is being published),
+   clear its saved copy and open the page again, up to 8 times. The version numbers are added when the folder is packed. */
+const PAGE_V=10, sameVersion=[typeof WORDS_V==='undefined'?0:WORDS_V,typeof MAP_V==='undefined'?0:MAP_V].every(v=>v===PAGE_V);
+try{const n=+sessionStorage.getItem('map-mix')||0;if(sameVersion)sessionStorage.removeItem('map-mix');
+ else if(n<8){sessionStorage.setItem('map-mix',n+1);(self.caches?caches.keys().then(k=>Promise.all(k.filter(x=>/^event-map-\d+$/.test(x)).map(x=>caches.delete(x)))):Promise.resolve()).catch(()=>{}).then(()=>new Promise(ok=>setTimeout(ok,n?2500:300))).then(()=>Promise.allSettled([location.href.split('#')[0],...[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>e.src||e.href)].map(u=>fetch(u,{cache:'reload'})))).then(()=>location.reload())}}catch(e){}
+</script>
+<script>
+{
+let whole=false, watch=null, acc=0, gpsOn=false, mode='to', note='', fresh=false, armed=false;
+document.querySelectorAll('.act svg').forEach(s=>s.innerHTML=`<g fill="#fff" stroke="${INK}" stroke-width="2" stroke-linejoin="round">${HAND}</g>`);
+const ARROW=d=>`<svg viewBox="0 0 24 18" aria-hidden="true"><path d="${d<0?'M22,9H3M10,2L3,9L10,16':'M2,9H21M14,2L21,9L14,16'}"/></svg>`;
+const scr=$('#scr'), pic=id=>{const m=MAP[id],k=m.p||m.i[0],z={castle:1.02,foosball:1.3,wishcard:1.2,register:1.35,info:1.6,jenga:1.22,obstacle:1.36,gallery:1.3,quest:1.4,glitter:1.5,wc:1.5}[k]||1.5,by={foosball:165,gallery:170,wc:188,glitter:202}[k]||206;
+ return`<svg viewBox="0 0 400 230" aria-hidden="true"><g transform="translate(200 ${by}) scale(${z})" stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${ICON[k]}</g></svg>`}, tint=id=>MAP[id].c?MAP[id].c[4]:MAP[id].s[3];
+/* address ending: #ketupat-zh (from the TV to a booth), #at-ketupat (I am at this booth), #at-ketupat-to-chess-en (from booth to booth), #pt-900-600-to-chess-en (from a tapped spot), #map-en (from the TV). No ending: ask where they are. */
+let seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem('visited')||'[]').filter(i=>MAP[i]))}catch(e){}
+const visit=i=>{seen.add(i);try{localStorage.setItem('visited',JSON.stringify([...seen]))}catch(e){}};
+function read(){let h=location.hash.slice(1).toLowerCase();const l=h.match(/-(en|zh|ms|ta)$/);if(l){lang=l[1];h=h.slice(0,-3)}
+ const m=h.match(/^at-([a-z]+)(?:-to-([a-z]+))?$/);if(m&&MAP[m[1]]){start=m[1];visit(start);open=MAP[m[2]]&&m[2]!==start?m[2]:null}else{const t=h.match(/^pt-(\d+)-(\d+)(?:-to-([a-z]+))?$/);if(t){start=[+t[1],+t[2]];open=MAP[t[3]]?t[3]:null}else{start='here';open=MAP[h]?h:null}}
+ gpsOn=false;armed=false;mode=h?'to':'from';fresh=!h}
+function write(){if(fresh)return;try{history.replaceState(null,'','#'+(MAP[start]?'at-'+start+(open?'-to-'+open:''):Array.isArray(start)&&!gpsOn?'pt-'+start.map(Math.round).join('-')+(open?'-to-'+open:''):open||'map')+'-'+lang)}catch(e){}}
+function size(){const w=scr.clientWidth,h=Math.min(innerHeight*.56,470);$('#map').style.width=(whole?w:Math.max(w,h*1904/984))+'px'}
+function glide(x,ms){const a=scr.scrollLeft,t0=performance.now();if(matchMedia('(prefers-reduced-motion:reduce)').matches){scr.scrollLeft=x;return}cancelAnimationFrame(glide.id);const f=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-2*(1-k)*(1-k);scr.scrollLeft=a+(x-a)*e;if(k<1)glide.id=requestAnimationFrame(f)};glide.id=requestAnimationFrame(f)}
+for(const t of['touchstart','wheel','pointerdown'])scr.addEventListener(t,()=>cancelAnimationFrame(glide.id),{passive:true});
+const sx=x=>(x-8)/1904*$('#map').clientWidth-scr.clientWidth/2;
+/* start at "I am at", then slide along the route to the booth */
+function view(){clearTimeout(view.t);if(whole)return;const n=mark(),s=startPoint();if(open&&n&&!fresh){scr.scrollLeft=sx(s[0]);clearTimeout(view.t);view.t=setTimeout(()=>open&&glide(sx(MAP[open].i[1]),Math.min(2600,900+n)),450)}else glide(sx(open?MAP[open].i[1]:s[0]),500)}
+/* each box says what tapping it does: choose, change, or (while it is waiting) tap the map */
+function box(b,label,name,set,wait){const P=PHONE[lang];b.classList.toggle('wait',wait);b.querySelector('small').textContent=label;const n=b.querySelector('.nm');n.textContent=set?name:P.none;n.classList.toggle('no',!set);b.querySelector('.act span').textContent=wait?P.nowMap:set?P.change:P.choose}
+function ask(){const P=PHONE[lang],go=mode==='to'&&(!open||armed);$('#say').textContent=note||(mode==='from'?P.tapYou:go?P.tapGo:P.ready);
+ box($('#bf'),P.you,fresh?'':start==='here'?P.big:gpsOn?P.me:Array.isArray(start)?P.spot:BOOTHS[start][lang].name,!fresh,mode==='from');box($('#bt'),P.go,open?BOOTHS[open][lang].name:'',!!open,go)}
+/* what the booth is about: used in the pop-up and under the map */
+const info=(id,hid='')=>{const b=BOOTHS[id][lang],T=SCREEN[lang],z=zoneChip(id),s=subLine(id);return`<div class="pc" style="background:${tint(id)}">${pic(id)}</div>${z?`<div class="zn">${z}</div>`:''}<h2${hid}>${esc(b.name)}</h2>${s?`<p class="sub">${s}</p>`:''}<p class="about">${esc(b.about)}</p>${b.fact?`<div class="fact"><div class="know">${esc(T.know)}</div><p>${esc(b.fact)}</p><div class="src">${esc(T.source+b.src)}</div></div>`:''}`};
+let shown=null,last=null;
+function hold(on){document.documentElement.style.overflow=on?'hidden':'';for(const e of['header','main','#lang'])$(e).inert=on}
+function pop(id){const P=PHONE[lang],T=SCREEN[lang],here=id===start&&!fresh,now=id===open;if(!shown)last=document.activeElement;shown=id;
+ $('#sheet').innerHTML=`<button id="px" type="button" aria-label="${esc(T.back)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4,4L20,20M20,4L4,20"/></svg></button>${info(id,' id="pn" tabindex="-1"')}<div id="pb">${here?`<button class="bt one" type="button" data-do="close">${esc(T.back)}</button>`:`<button class="bt hot" type="button" data-do="${now&&!fresh?'way':'take'}">${esc(now&&!fresh?P.showWay:P.take)}</button><button class="bt" type="button" data-do="here">${esc(now&&!fresh?P.arrived:P.imHere)}</button>`}</div>`;
+ $('#pop').hidden=false;$('#sheet').scrollTop=0;hold(true);$('#pn').focus({preventScroll:true})}
+function unpop(){$('#pop').hidden=true;$('#sheet').innerHTML='';shown=null;hold(false);if(last&&last.isConnected&&last.focus)last.focus({preventScroll:true})}
+$('#pop').onclick=e=>{const id=shown,b=e.target.closest('button');if(!b){if(e.target===$('#pop'))unpop();return}const d=b.dataset.do;unpop();
+ if(d==='take'){open=id;armed=false;note='';if(fresh)mode='from';else mode='to';paint(true);top()}
+ if(d==='way'){armed=false;note='';mode='to';paint(true);top()}
+ if(d==='here'){stop();gpsOn=false;fresh=false;start=id;visit(id);if(open===id)open=null;armed=false;note='';mode='to';paint(true);top()}};
+/* the four closest booths, unvisited ones first */
+function nearest(from,been){const at=Array.isArray(from)?from:from==='here'?HERE:N[from],far=i=>dist(at,N[i]),play=ids.filter(i=>i!==from&&groupOf(i)!=='services'),left=play.filter(i=>!been.has(i));return(left.length?left:play).sort((a,b)=>far(a)-far(b)).slice(0,4)}
+const small=i=>pic(i).replace('0 0 400 230',i==='wishing'?'80 36 240 194':i==='foosball'||i==='panels'?'40 10 320 230':'100 28 200 196');
+const chip=(i,t)=>`<${t} data-id="${i}" style="background:${tint(i)}">${small(i)}<span>${esc(lang==='ta'?BOOTHS[i].ta.label.replace(/\n/g,' '):BOOTHS[i][lang].name)}</span></${t.split(' ')[0]}>`;
+function paint(move){const T=SCREEN[lang],P=PHONE[lang];document.documentElement.lang=htmlLang(lang);$('#ai').textContent=T.ai;
+ document.querySelectorAll('.langs button').forEach(b=>{b.classList.toggle('on',b.dataset.l===lang);b.setAttribute('aria-pressed',b.dataset.l===lang)});
+ $('#help span').textContent=P.help;
+ $('#sw').innerHTML=ARROW(-1)+`<span>${esc(P.swipe)}</span>`+ARROW(1);$('#sw').hidden=whole;$('#lh').textContent=P.list;$('#zoom').textContent=whole?P.zoom:P.whole;$('#g1').textContent=P.getting;$('#g2').textContent=P.maps;$('#gps').textContent=P.gps;ask();
+ $('#card').hidden=!open;if(open)$('#card').innerHTML=info(open);
+ $('#arr').textContent=P.arrived;$('#arr').hidden=!open||fresh;$('#next').hidden=!!open||fresh;if(!open){$('#nh').textContent=P.near;$('#chips').innerHTML=nearest(gpsOn?startPoint():start,seen).map(i=>chip(i,'button type="button"')).join('')}
+ $('#list').innerHTML=GROUPS.map(g=>`<h3 style="background:${ZONE[g]?ZONE[g].band:'#5A1A66'}">${esc(T.zones[g]||P[g])}</h3>`+ids.filter(i=>groupOf(i)===g).map(i=>`<button type="button" data-id="${i}" aria-pressed="${i===open}" style="background:${tint(i)}">${pic(i)}<span>${esc(BOOTHS[i][lang].name)}${seen.has(i)?`<em>✓ ${P.done}</em>`:''}</span></button>`).join('')).join('');
+ drawMap();if(gpsOn)$('#here').insertAdjacentHTML('afterbegin',`<circle r="${acc*45}" fill="#7B3FE4" opacity=".16" stroke="none"/>`);
+ $('#here').style.display=$('#route').style.display=fresh?'none':'';document.querySelectorAll('.booth').forEach(g=>g.removeAttribute('tabindex'));size();write();needFonts();if(move)view()}
+function say(t){note=t||'';ask()}
+function stop(){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null}
+/* one tap: first where they are, then where they want to go */
+function pick(id,pt){note='';const P=PHONE[lang];
+ if(mode==='from'){stop();fresh=false;gpsOn=false;start=id||pt;if(id)visit(id);if(open===id)open=null;mode='to';armed=false;paint(!!open);return true}
+ if(id)pop(id);return true}
+const top=()=>$('#trip').scrollIntoView({behavior:'smooth',block:'start'});
+/* pressing a box makes it wait for a tap on the map, and the map edge blinks twice to show where */
+function arm(m){mode=m;armed=true;note='';ask();top();scr.classList.remove('look');void scr.offsetWidth;scr.classList.add('look')}
+$('#bf').onclick=()=>arm('from');$('#bt').onclick=()=>arm('to');
+for(const t of['touchmove','wheel'])scr.addEventListener(t,()=>$('#sw').classList.add('done'),{passive:true,once:true});
+$('#map').addEventListener('click',e=>{const g=e.target.closest('.booth');if(g){pick(g.dataset.id);return}
+ const m=$('#map'),q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.getScreenCTM().inverse());
+ if(mode==='from'){if($('#floor').isPointInFill(new DOMPoint(q.x,q.y)))pick(null,[q.x,q.y]);else say(PHONE[lang].outside)}});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pop(b.dataset.id)});
+$('#arr').onclick=()=>{stop();gpsOn=false;start=open;visit(start);open=null;mode='to';armed=false;note='';paint(false);top()};
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pop(b.dataset.id)});
+$('#zoom').onclick=()=>{whole=!whole;$('#sw').hidden=whole;$('#zoom').textContent=whole?PHONE[lang].zoom:PHONE[lang].whole;size();if(!whole)view()};
+$('#lang').onclick=$('#gl').onclick=e=>{const b=e.target.closest('button');if(b){lang=b.dataset.l;note='';paint(false);if(!$('#guide').hidden)page(pg)}};
+addEventListener('hashchange',()=>{if(shown)unpop();read();paint(true);if(fromTV())guide(true)});let iw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==iw){iw=innerWidth;size();view()}});
+
+/* ---------- GPS (only after it has been set up at the venue) ---------- */
+const G=SETTINGS.gps.filter(g=>N[g.at]);
+function toMap(lat,lng){const o=G[0],k=Math.cos(o.lat*Math.PI/180),q=g=>[(g.lng-o.lng)*111320*k,(g.lat-o.lat)*110574],[b,c]=[q(G[1]),q(G[2])],[x,y]=q({lat,lng}),d=b[0]*c[1]-b[1]*c[0],u=(x*c[1]-y*c[0])/d,v=(b[0]*y-b[1]*x)/d,[A,B,C]=G.map(g=>N[g.at]);
+ return[0,1].map(i=>A[i]+u*(B[i]-A[i])+v*(C[i]-A[i]))}
+if(G.length>2&&navigator.geolocation){$('#gps').hidden=false;$('#gps').onclick=()=>{stop();say(PHONE[lang].gpsWait);let tries=0;
+ watch=navigator.geolocation.watchPosition(p=>{const a=p.coords.accuracy,q=toMap(p.coords.latitude,p.coords.longitude),inside=q[0]>0&&q[0]<1920&&q[1]>0&&q[1]<990;
+  if(a>8||!inside){if(++tries>3){stop();mode='from';if(gpsOn){gpsOn=false;start='here';paint(true)}say(PHONE[lang].gpsBad)}return}
+  tries=0;acc=a;const first=!gpsOn;gpsOn=true;fresh=false;mode='to';start=q;paint(first);say(PHONE[lang].gpsOk+' '+Math.round(a)+' m')},x=>{if(x.code!==1&&++tries<4)return;stop();mode='from';say(x.code===1?PHONE[lang].gpsNo:PHONE[lang].gpsBad)},{enableHighAccuracy:true,maximumAge:2000,timeout:15000})}}
+/* staff page for setting up GPS: address ending in #calibrate */
+if(location.hash==='#calibrate'){const c=$('#cal'),S=['register','castle','obstacle'],got={};c.hidden=false;
+ c.innerHTML=`<h2>GPS set-up (staff)</h2><ol><li>Stand in front of a booth below and hold the phone still.</li><li>Tap its button and wait 20 seconds.</li><li>Do all three, then copy the text into <b>gps: [ ]</b> in settings.js.</li><li>If a reading is worse than 5 m, leave GPS off.</li></ol>${S.map(s=>`<button class="bt" type="button" data-s="${s}">${BOOTHS[s].en.name}</button>`).join('')}<p id="cs">No readings yet.</p><textarea id="ct" readonly aria-label="Text for settings.js"></textarea>`;
+ c.addEventListener('click',e=>{const s=e.target.dataset.s;if(!s)return;if(!navigator.geolocation){$('#cs').textContent='This browser has no GPS access.';return}const r=[];$('#cs').textContent='Reading… hold still.';
+  const w=navigator.geolocation.watchPosition(p=>{r.push(p.coords);$('#cs').textContent=`Reading… ${r.length}, accurate to about ${Math.round(p.coords.accuracy)} m`},x=>{$('#cs').textContent='No GPS reading: '+x.message},{enableHighAccuracy:true,maximumAge:0});
+  setTimeout(()=>{navigator.geolocation.clearWatch(w);if(!r.length)return;let W=0,a=0,b=0;for(const q of r){const k=1/q.accuracy**2;W+=k;a+=k*q.latitude;b+=k*q.longitude}const best=Math.min(...r.map(q=>q.accuracy));got[s]={at:s,lat:+(a/W).toFixed(7),lng:+(b/W).toFixed(7)};$('#cs').textContent=`${BOOTHS[s].en.name} saved. Best accuracy ${Math.round(best)} m.${best>5?' This is too rough for a hall this size.':''}`;$('#ct').value=Object.values(got).map(g=>`    { at:'${g.at}', lat:${g.lat}, lng:${g.lng} }`).join(',\n')},20000)})}
+
+/* ---------- guide: zones first, then the instructions.
+   It opens by itself on the first visit and after every scan of the TV's QR code, and from the "How to use" button.
+   Booth signs (#at-...) do not open it again, so it is not in the way from booth to booth. ---------- */
+const fromTV=()=>!fresh&&start==='here'&&location.hash.length>1;
+let pg=0,tick=0;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const MINI={ // a small pretend map: card, drawing, name tag
+castle:[12,12,158,84],redeem:[190,12,158,84],ketupat:[12,142,104,88],tree:[128,142,104,88],register:[244,142,104,88]}, MROUTE='M296,132V128Q296,119 287,119H73Q64,119 64,128V134';
+const NEAR={glitter:[12,38,104,88],ketupat:[128,38,104,88],badge:[244,38,104,88]};
+function miniMap(C=MINI,H=240){const A=C===MINI;return`<svg id="mini" viewBox="0 0 360 ${H}"><defs><mask id="gm" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="240"><path class="rv" d="${MROUTE}"/></mask></defs><rect x="2" y="2" width="356" height="${H-4}" rx="4" fill="#FFFAF3" stroke="${INK}" stroke-width="4"/><g stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${
+ Object.entries(C).map(([i,[x,y,w,h]])=>{const k=MAP[i].p||MAP[i].i[0],s={castle:.38,gift:.56,ketupat:.5,quest:.48,register:.48,glitter:.56,badge:.54}[k];return`<g id="g-${i}"><rect x="${x}" y="${y+3}" width="${w}" height="${h}" rx="4" fill="#5A1A66"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${tint(i)}"/><g transform="translate(${x+w/2} ${y+h-24}) scale(${s})">${ICON[k]}</g><g class="gt" data-t="${esc(BOOTHS[i][lang].label)}" data-w="${w-8}" transform="translate(${x+w/2} ${y+h-17})"></g></g>`}).join('')}</g>
+ ${A?`<rect class="hl" x="12" y="142" width="104" height="88" rx="4"/><g mask="url(#gm)"><path class="dots" d="${MROUTE}" stroke="#fff" stroke-width="11"/><path class="dots" d="${MROUTE}" stroke="#E5286B" stroke-width="7"/></g>
+ `:'<g transform="translate(180 62)"><ellipse class="wv" rx="60" ry="22"/><ellipse class="wv" rx="60" ry="22"/></g>'}<g transform="translate(${A?'296 152':'180 62'}) scale(.62)"><g class="${A?'pin':''}" stroke="${INK}" stroke-width="5"><path d="M0,0C-9,-18 -31,-32 -31,-56a31 31 0 0 1 62 0C31,-32 9,-18 0,0Z" fill="#E5286B"/><circle cy="-56" r="13" fill="#FFF8EF" stroke="none"/></g></g></svg>`}
+/* one name tag on one line where it fits, two where it does not */
+function miniTags(){document.querySelectorAll('#mini .gt').forEach(g=>{const t=g.dataset.t.split('\n'),l=t.length>2&&lang!=='ta'?t[0]+' '+t[1]+'\n'+t.slice(2).join(' '):t.join('\n');tag(g,l,15,'#5A1A66',false,false,+g.dataset.w);const b=g.getBBox();g.setAttribute('transform',g.getAttribute('transform').replace(/ [\d.]+\)/,` ${((pg===2?NEAR:MINI)[g.parentNode.id.slice(2)].reduce((a,v,i)=>i%2?a+v:a,0)-b.height/2-4).toFixed(1)})`))})}
+function touch(el,fx=.5,fy=.5){const s=$('#stage').getBoundingClientRect(),r=el.getBoundingClientRect(),t=$('#touch');t.style.left=r.left-s.left+r.width*fx-3+'px';t.style.top=r.top-s.top+r.height*fy-3+'px';t.classList.remove('go');void t.offsetWidth;t.classList.add('go')}
+function phase(p){const P=PHONE[lang],S=$('#stage');if(!S.firstChild)return;S.dataset.p=p;if(!pg)return;const on=pg===2?(p<2?0:1):p<3?0:p<5?1:2;document.querySelectorAll('#steps li').forEach((l,i)=>l.classList.toggle('on',still||i===on));
+ if(pg===2){if(p===1)touch($('#ga'),.86,.6);return}
+ const a=$('#ge'),b=$('#gg'),f=p>=2,t=p>=5;box(a,P.you,BOOTHS.register[lang].name,f,p===1);box(b,P.go,BOOTHS.ketupat[lang].name,t,p===3);
+ if(p===1)touch(a,.86,.45);if(p===2)touch($('#g-register'),.5,.4);if(p===3)touch($('#g-ketupat'),.72,.38);clearTimeout(phase.t);if(p===4)phase.t=setTimeout(()=>$('#gp')&&touch($('#gp .bt'),.86,.6),800);
+ const r=document.querySelector('#mini .rv');r.style.transition='none';r.style.strokeDasharray='340 340';r.style.strokeDashoffset=p===5&&still?0:340;if(p===5&&!still){r.getBoundingClientRect();r.style.transition='stroke-dashoffset 1.9s linear';r.style.strokeDashoffset=0}}
+/* how long each part of the animation stays, in milliseconds */
+const TIME=[[250,9e8],[700,1500,1700,1400,2300,4200],[900,1300,5200]];
+function play(){clearTimeout(tick);if(still){phase([1,5,2][pg]);return}let p=0;const go=()=>{if($('#guide').hidden)return;phase(p);tick=setTimeout(go,TIME[pg][p]);p=(p+1)%TIME[pg].length};go()}
+function page(n){pg=n;const P=PHONE[lang];clearTimeout(tick);$('#gtop').textContent=n?P.instr:P.hello;$('#gh').textContent=[P.g0,P.g1,P.g2][n];$('#stage').toggleAttribute('aria-hidden',false);if(n)$('#stage').setAttribute('aria-hidden','true');$('#steps').classList.toggle('one',!still);$('#steps').hidden=!n;$('#steps').innerHTML=[[],P.g1s,P.g2s][n].map((t,i)=>`<li><b>${i+1}</b><span>${esc(t)}</span></li>`).join('');
+ $('#stage').dataset.p=0;$('#stage').innerHTML=!n?`<p id="zt">${esc(P.g0s)}</p><div id="zl">${[A,R,W,B].map(z=>`<div class="zc" style="background:${ZONE[z].mat}"><b style="background:${ZONE[z].band}">${esc(SCREEN[lang].zones[z])}</b><span>${ids.filter(i=>MAP[i].z===z).map(small).join('')}</span><i>${esc(P.zoneText[z])}</i></div>`).join('')}</div>`:(n===2?miniMap(NEAR,134)+`<div id="ga" class="bt hot">${esc(P.arrived)}</div><h3>${esc(P.near)}</h3><div class="chips">${nearest('ketupat',new Set()).map(i=>chip(i,'div')).join('')}</div>`
+  :`<div class="two"><div id="ge">${$('#bf').innerHTML}</div><div id="gg">${$('#bt').innerHTML}</div></div>${miniMap()}<div id="gp"><span style="background:${tint('ketupat')}">${pic('ketupat')}</span><strong>${esc(BOOTHS.ketupat[lang].name)}</strong><span class="bt hot">${esc(P.take)}</span></div>`)+`<div id="touch"><svg viewBox="-26 -26 52 52"><circle r="23" fill="#FFD35C" stroke="${INK}" stroke-width="3"/><g transform="scale(1.12) translate(-1 1)" fill="#fff" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round">${HAND}</g></svg></div>`;
+ miniTags();$('#gmid').scrollTop=0;$('#gb').textContent=n?P.prev:P.skip;$('#gn').textContent=n===2?(open&&!fresh?P.showWay:P.begin):P.next;document.querySelectorAll('#pgs i').forEach((d,i)=>d.classList.toggle('on',i===n));play()}
+function guide(show,from=0){const g=$('#guide');g.hidden=!show;hold(show);
+ if(show){$('#mapbox').scrollIntoView({block:'start'});page(from);$('#gh').focus({preventScroll:true})}else{clearTimeout(tick);$('#stage').innerHTML='';try{localStorage.setItem('map-guide','1')}catch(e){}$('#trip').scrollIntoView({block:'start'});view()}}
+$('#help').onclick=()=>guide(true,1);$('#gn').onclick=()=>pg===2?guide(false):page(pg+1);$('#gb').onclick=()=>pg?page(pg-1):guide(false);
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(shown)unpop();else if(!$('#guide').hidden)guide(false)});
+afterFonts=()=>{if(!$('#guide').hidden)miniTags()};
+
+const cal=location.hash==='#calibrate';read();paint(false);if(cal)try{history.replaceState(null,'','#calibrate')}catch(e){}
+whenFonts();requestAnimationFrame(()=>{scr.scrollLeft=sx(startPoint()[0]);view();if(open||start!=='here'||mode==='from')$('#trip').scrollIntoView({block:'start'});let been=cal;try{been=been||localStorage.getItem('map-guide')}catch(e){}
+ let nav=(performance.getEntriesByType('navigation')[0]||{}).type;try{if(sessionStorage.getItem('map-updated')){sessionStorage.removeItem('map-updated');nav='updated'}}catch(e){}
+ if(!been||(fromTV()&&!cal&&nav!=='reload'&&nav!=='back_forward'))guide(true)});
+/* keep a copy on the phone so the map still opens when the network is busy */
+if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+ /* a newer version has just been saved: open it straight away, unless the visitor has already started tapping */
+ const had=navigator.serviceWorker.controller;let busy=false;addEventListener('pointerdown',()=>busy=true,{once:true,capture:true});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||busy)return;busy=true;try{sessionStorage.setItem('map-updated','1')}catch(e){return}location.reload()});
+ navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+</script>
+</body></html>

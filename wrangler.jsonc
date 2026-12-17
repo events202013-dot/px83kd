@@ -1,0 +1,6 @@
+{
+  // Tells Cloudflare to publish these files as the phone map.
+  "name": "tampines-event-map",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./" }
+}

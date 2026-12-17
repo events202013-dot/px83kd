@@ -1,0 +1,9 @@
+@font-face{font-family:MapDisplay;font-weight:400;font-display:swap;src:url(display.woff2?v=10) format('woff2');unicode-range:U+0-FF,U+2013-2014,U+2018-201D,U+2022}
+@font-face{font-family:MapCond;font-weight:700;font-display:swap;src:url(cond.woff2?v=10) format('woff2');unicode-range:U+0-FF,U+2013-2014,U+2018-201D,U+2022,U+2026}
+@font-face{font-family:MapBody;font-weight:500;font-display:swap;src:url(body.woff2?v=10) format('woff2');unicode-range:U+0-FF,U+2013-2014,U+2018-201D,U+2022,U+2026}
+@font-face{font-family:MapBody;font-weight:500;font-display:swap;src:url(ta-body.woff2?v=10) format('woff2');unicode-range:U+B80-BFF,U+200C-200D,U+25CC}
+@font-face{font-family:MapCond;font-weight:700;font-display:swap;src:url(ta-cond.woff2?v=10) format('woff2');unicode-range:U+B80-BFF,U+200C-200D,U+25CC}
+@font-face{font-family:MapDisplay;font-weight:400;font-display:swap;src:url(ta-display.woff2?v=10) format('woff2');unicode-range:U+B80-BFF,U+200C-200D,U+25CC}
+@font-face{font-family:MapBodySC;font-weight:500;font-display:swap;src:url(body-sc-phone.woff2?v=10) format('woff2')}
+@font-face{font-family:MapCondSC;font-weight:700;font-display:swap;src:url(cond-sc-phone.woff2?v=10) format('woff2')}
+@font-face{font-family:MapSerifSC;font-weight:900;font-display:swap;src:url(display-sc-phone.woff2?v=10) format('woff2')}

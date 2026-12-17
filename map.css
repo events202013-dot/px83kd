@@ -1,0 +1,17 @@
+:root{color-scheme:light;--ink:#3B1046;--plum:#5A1A66;--hot:#E5286B}
+*{box-sizing:border-box;min-width:0}
+#map text{font-family:MapCond,MapCondSC,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-weight:700;stroke:none;text-anchor:middle;pointer-events:none}
+.w{fill:#fff}.n{fill:#7B5A90}
+.booth{cursor:pointer;outline:none}
+.ic{transition:transform .2s}.booth:active .ic{transform:scale(.94)}
+.ring{fill:none;stroke:var(--hot);stroke-width:5;animation:ring 2.4s ease-out infinite}
+.booth.on .mat{stroke:var(--hot);stroke-width:9}.booth.on .tg{fill:var(--hot)}.booth.on .tap{display:none}
+#here{pointer-events:none}.bob{animation:bob 1.8s ease-in-out infinite}.pulse{animation:pulse 1.8s ease-out infinite}
+#route{pointer-events:none}#route path{fill:none;stroke-linecap:round;stroke-dasharray:0 25;animation:flow 1s linear infinite}.rb{stroke:#fff;stroke-width:21}.rd{stroke:var(--hot);stroke-width:13}
+@keyframes ring{0%{r:23;opacity:.9}70%,100%{r:38;opacity:0}}
+@keyframes bob{50%{transform:translateY(-11px)}}
+@keyframes pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.9);opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-25}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#map .zs text{font-family:MapDisplay,MapSerifSC,serif;font-weight:400}:lang(zh) #map .zs text{font-weight:900}
+.chip{display:inline-block;color:#fff;font-family:MapCond,MapCondSC,sans-serif;font-weight:700;border-radius:4px}
