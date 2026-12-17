@@ -10,22 +10,22 @@ const SCREEN = {
   en: { ai:'Translations are done by AI and may contain inaccuracies.', title:'Event\nMap', hint:'Tap any booth to find out more', here:'You are here!', back:'Close',
         know:'Did you know?', 
         scan:'Scan for the map on your phone', scanTo:'Scan for the route on your phone', noqr:'Staff: add the phone website address in settings.js', source:'Source: ',
-        stage:'Stage', fire:'Fire escape', empty:'Void', ssg:'ServiceSG Centre Our Tampines Hub', arena:['This way','to Arena','@ OTH'], hawker:['This way','to Hawker','Centre'], exit:['ServiceSG exit','NOT for','ESCAPE'], corridor:'Corridor',
+        stage:'Stage', fire:'Fire escape', ssg:'ServiceSG Centre Our Tampines Hub', arena:['This way','to Arena','@ OTH'], hawker:['This way','to Hawker','Centre'], exit:['ServiceSG exit','NOT for','ESCAPE'], corridor:'Corridor',
         zones:{ heritage:'Heritage Discovery Village', roots:'Roots & Crafts Pavilion', wishes:'Our Wishes, Our Future', bloom:'Tomorrow in Bloom' }, by:'by ' },
   zh: { ai:'翻译由人工智能（AI）完成，可能有不准确之处。', title:'活动\n地图', hint:'点一点摊位，了解更多', here:'您在这里！', back:'关闭',
         know:'您知道吗？', 
         scan:'扫一扫，把地图带着走', scanTo:'扫一扫，用手机看路线', noqr:'工作人员：请在 settings.js 填入手机网站地址', source:'资料来源：',
-        stage:'舞台', fire:'紧急出口', empty:'中空区', ssg:'ServiceSG Centre Our Tampines Hub', arena:['此路通往','Arena','@ OTH'], hawker:['此路通往','小贩中心'], exit:['ServiceSG 出口','非紧急','逃生出口'], corridor:'走廊',
+        stage:'舞台', fire:'紧急出口', ssg:'ServiceSG Centre Our Tampines Hub', arena:['此路通往','Arena','@ OTH'], hawker:['此路通往','小贩中心'], exit:['ServiceSG 出口','非紧急','逃生出口'], corridor:'走廊',
         zones:{ heritage:'文化遗产探索村', roots:'寻根手艺馆', wishes:'我们的心愿，我们的未来', bloom:'明日绽放' }, by:'合作伙伴：' },
   ms: { ai:'Terjemahan dilakukan oleh AI dan mungkin terdapat ketidaktepatan.',
         title:'Peta\nAcara', hint:'Sentuh mana-mana gerai untuk maklumat lanjut', here:'Anda di sini!', back:'Tutup',
         know:'Tahukah anda?', scan:'Imbas untuk peta di telefon anda', scanTo:'Imbas untuk laluan di telefon anda', noqr:'Petugas: masukkan alamat laman web telefon dalam settings.js', source:'Sumber: ',
-        stage:'Pentas', fire:'Pintu kecemasan', empty:'Ruang kosong', ssg:'ServiceSG Centre Our Tampines Hub', arena:['Arah ke','Arena','@ OTH'], hawker:['Arah ke','Pusat','Penjaja'], exit:['Pintu ServiceSG','BUKAN pintu','KECEMASAN'], corridor:'Koridor',
+        stage:'Pentas', fire:'Pintu kecemasan', ssg:'ServiceSG Centre Our Tampines Hub', arena:['Arah ke','Arena','@ OTH'], hawker:['Arah ke','Pusat','Penjaja'], exit:['Pintu ServiceSG','BUKAN pintu','KECEMASAN'], corridor:'Koridor',
         zones:{ heritage:'Kampung Penerokaan Warisan', roots:'Pavilion Akar & Kraf', wishes:'Hajat Kita, Masa Depan Kita', bloom:'Hari Esok yang Mekar' }, by:'oleh ' },
   ta: { ai:'மொழிபெயர்ப்புகள் AI மூலம் செய்யப்பட்டவை; தவறுகள் இருக்கலாம்.',
         title:'நிகழ்வு\nவரைபடம்', hint:'மேலும் அறிய ஒரு கூடத்தைத் தொடுங்கள்', here:'நீங்கள் இங்கே!', back:'மூடு',
         know:'உங்களுக்குத் தெரியுமா?', scan:'வரைபடத்தைக் கைப்பேசியில் பெற வருடுங்கள்', scanTo:'வழியைக் கைப்பேசியில் காண வருடுங்கள்', noqr:'பணியாளர்: settings.js கோப்பில் இணைய முகவரியைச் சேர்க்கவும்', source:'ஆதாரம்: ',
-        stage:'மேடை', fire:'அவசர வழி', empty:'வெற்றிடம்', ssg:'ServiceSG Centre Our Tampines Hub', arena:['Arena','@ OTH','செல்லும்','வழி'], hawker:['உணவு','அங்காடி','நிலையம்','வழி'], exit:['ServiceSG வழி','அவசர வழி','அல்ல'], corridor:'நடைபாதை',
+        stage:'மேடை', fire:'அவசர வழி', ssg:'ServiceSG Centre Our Tampines Hub', arena:['Arena','@ OTH','செல்லும்','வழி'], hawker:['உணவு','அங்காடி','நிலையம்','வழி'], exit:['ServiceSG வழி','அவசர வழி','அல்ல'], corridor:'நடைபாதை',
         zones:{ heritage:'மரபுடைமைக் கிராமம்', roots:'வேர்கள் & கைவினைக் கூடம்', wishes:'நம் விருப்பங்கள், நம் எதிர்காலம்', bloom:'மலரும் நாளை' }, by:'வழங்குவோர்: ' }
 };
 /* words used only on the phone page and the printed booth signs */
@@ -181,4 +181,4 @@ const BOOTHS = {
     ms:{ name:'Bola Sepak Meja', label:'Bola Sepak Meja', about:'Ajak rakan, pusingkan rod dan jaringkan gol. Terdapat 3 meja untuk dimainkan.' },
     ta:{ name:'மேசைக் காற்பந்து', label:'மேசைக் காற்பந்து', about:'நண்பருடன் சேர்ந்து, கம்பிகளைச் சுழற்றி கோல் போடுங்கள். விளையாட 3 மேசைகள் உள்ளன.' } }
 };
-const WORDS_V=10;
+const WORDS_V=11;
