@@ -155,7 +155,7 @@ function drawMap(){
  
   ${[['arena',64,556,-1],['hawker',1856,316,1]].map(([k,x,y,d])=>`<g transform="translate(${x} ${y})">${T[k].map((t,i)=>`<text class="n" y="${i*30}" data-max="98" style="font-size:25px;fill:${INK}">${esc(t)}</text>`).join('')}<path transform="translate(0 ${T[k].length*30+4}) scale(${d} 1)" d="M-32,0H30M14,-15L32,0L14,15" fill="none" stroke="#6531B4" stroke-width="8"/></g>`).join('')}
   </g>
-  <g id="booths" stroke="${INK}" stroke-linejoin="round" stroke-linecap="round" stroke-width="3">${ids.map(booth).join('')}</g>
+  <g id="booths" stroke="${INK}" stroke-linejoin="round" stroke-linecap="round" stroke-width="3">${[...ids].sort((p,q)=>(MAP[q].c||MAP[q].s)[0]-(MAP[p].c||MAP[p].s)[0]).map(booth).join('')}</g>
  <g id="zones" stroke="${INK}" stroke-linejoin="round">${AREAS.map(([z,,x,y],k)=>`<g class="zs" transform="translate(${x} ${y})" data-z="${z}" data-k="${k}"></g>`).join('')}</g>
  <g id="route" mask="url(#rv)"><path class="rb"/><path class="rd"/></g>
  <g id="here" transform="translate(${startPoint()})" stroke="${INK}" stroke-linejoin="round" stroke-width="4">
@@ -203,4 +203,4 @@ function qrSVG(text,logo){const q=qrcode(0,logo?'H':'M');q.addData(text,'Byte');
 /* small lines for the cards: zone name, and who runs the booth */
 const zoneChip=i=>MAP[i].z?`<span class="chip" style="background:${ZONE[MAP[i].z].band}">${esc(SCREEN[lang].zones[MAP[i].z])}</span>`:'';
 const subLine=i=>{const b=BOOTHS[i][lang],p=b.by&&PARTNERS[b.by];return(b.sub?`<span>${esc(b.sub)}</span>`:'')+(p?`<span class="by">${esc(SCREEN[lang].by)}${p.logo?`<img src="${esc(p.logo)}" alt="${esc(p.name)}">`:esc(p.name)}</span>`:'')};
-const MAP_V=13;
+const MAP_V=14;
