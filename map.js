@@ -50,10 +50,10 @@ ICON.inforeg=`${ICON.register}<g transform="translate(34 -112)"><circle r="20" f
 const HAND=`<path d="M-5,2V-13a4.500 4.500 0 0 1 9 0V-3l9,2.200q5.500,1.600 4.700,7l-1.600,8q-1,4.800 -6,4.800h-8q-3.500,0 -5.500,-3l-7.600,-10q-2.400,-3.600 .400,-5.400q2.600,-1.400 5.600,1.400z"/>`;
 /* ---------- Where things stand on the map (from the floor plan) ---------- */
 const ZONE={ // tint = floor, mat = booth, band = sign and labels
-heritage:{tint:'#FFF1D2',mat:'#FFD98A',band:'#AD540A'},
+heritage:{tint:'#E0646E',mat:'#FFE4BC',band:'#8E1622'},
 roots:{tint:'#E1F6E5',mat:'#B4E6C0',band:'#1D7348'},
 wishes:{tint:'#DEF3FD',mat:'#AFE1F8',band:'#14639A'},
-bloom:{tint:'#F0E6FE',mat:'#D8C4F9',band:'#6531B4'}};
+bloom:{tint:'#C4C7CE',mat:'#EEEFF2',band:'#4A4F5A'}};
 const AREAS=[ // where each zone is on the floor, and where its sign hangs
 ['heritage','M130,362H400V930H130Z',265,930],['heritage','M500,668H616V888H500Z',558,888],
 ['roots','M622,668H940V888H622Z',781,888],['wishes','M938,270H1300V436H938Z',1119,437],
@@ -79,7 +79,7 @@ chess:{z:B,c:[1072,680,128,192],i:['chess',1135,782,.82],l:[1136,826],t:[1186,69
 xiangqi:{z:B,c:[1214,680,128,192],i:['xiangqi',1278,782,.82],l:[1278,826],t:[1328,690],f:23},
 tree:{z:B,c:[1356,680,128,192],i:['quest',1419,792,.86],l:[1420,836],t:[1470,690],f:24},
 photo:{z:B,c:[1498,680,128,192],i:['photo',1561,796,.88],l:[1562,836],t:[1612,690],f:24},
-foosball:{c:[520,454,344,122,'#E9E1EF'],i:['foosball',692,538,.9],l:[692,556],t:[848,464]}
+foosball:{c:[520,424,344,152,'#E9E1EF'],i:['foosball',692,530,1.02],l:[692,552],t:[848,434]}
 };
 for(const m of Object.values(MAP)){if(m.z)(m.c||m.s).push(ZONE[m.z].mat)}
 /* groups used on the phone list and for "nearest to you" */
@@ -203,4 +203,4 @@ function qrSVG(text,logo){const q=qrcode(0,logo?'H':'M');q.addData(text,'Byte');
 /* small lines for the cards: zone name, and who runs the booth */
 const zoneChip=i=>MAP[i].z?`<span class="chip" style="background:${ZONE[MAP[i].z].band}">${esc(SCREEN[lang].zones[MAP[i].z])}</span>`:'';
 const subLine=i=>{const b=BOOTHS[i][lang],p=b.by&&PARTNERS[b.by];return(b.sub?`<span>${esc(b.sub)}</span>`:'')+(p?`<span class="by">${esc(SCREEN[lang].by)}${p.logo?`<img src="${esc(p.logo)}" alt="${esc(p.name)}">`:esc(p.name)}</span>`:'')};
-const MAP_V=12;
+const MAP_V=13;
