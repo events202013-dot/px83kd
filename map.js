@@ -57,7 +57,7 @@ bloom:{tint:'#C4C7CE',mat:'#EEEFF2',band:'#4A4F5A'}};
 const AREAS=[ // where each zone is on the floor, and where its sign hangs
 ['heritage','M130,362H400V930H130Z',265,930],['heritage','M500,668H616V888H500Z',558,888],
 ['roots','M622,668H940V888H622Z',781,888],['wishes','M938,270H1300V436H938Z',1119,437],
-['bloom','M956,468H1330V640H956Z',1143,642],['bloom','M1060,668H1638V888H1060Z',1349,888]];
+['bloom','M932,468H1306V640H932Z',1119,642],['bloom','M1060,668H1638V888H1060Z',1349,888]];
 const ZW=[264,112,312,350,370,560]; // widest each zone sign may be
 const PINK='#FBCBDB', A='heritage', R='roots', W='wishes', B='bloom';
 const MAP={
@@ -72,9 +72,9 @@ five:{z:A,s:[200,790,64],i:['five',199,822,.84],l:[200,872],t:[152,736],f:25},
 badge:{z:R,c:[838,680,96,192],i:['badge',886,796,.7],l:[886,836],t:[922,690],f:21,w:96},
 glitter:{z:R,c:[630,680,96,192],i:['glitter',678,790,.72],l:[678,836],t:[714,690],f:21,w:96},
 ketupat:{z:R,c:[734,680,96,192],i:['ketupat',782,782,.72],l:[782,826],t:[818,690],f:21,w:96},
-wishing:{z:W,c:[950,284,338,130],i:['wishing',1088,357,.92],l:[1086,387],t:[1274,294],p:'wishcard'},
-obstacle:{z:B,c:[1170,478,150,132],i:['obstacle',1245,540,.56],l:[1245,578],t:[1306,488],f:19,w:146},
-soccer:{z:B,c:[966,478,192,132],i:['soccerwide',1062,546,.56],l:[1062,580],t:[1144,488],p:'soccer',f:22,n:2},
+wishing:{z:W,c:[950,284,338,130],i:['wishing',1088,357,.92],l:[1119,387],t:[1274,294],p:'wishcard'},
+obstacle:{z:B,c:[1146,478,150,132],i:['obstacle',1221,540,.56],l:[1221,578],t:[1282,488],f:19,w:146},
+soccer:{z:B,c:[942,478,192,132],i:['soccerwide',1038,546,.56],l:[1038,580],t:[1120,488],p:'soccer',f:22,n:2},
 chess:{z:B,c:[1072,680,128,192],i:['chess',1135,782,.82],l:[1136,826],t:[1186,690],f:23},
 xiangqi:{z:B,c:[1214,680,128,192],i:['xiangqi',1278,782,.82],l:[1278,826],t:[1328,690],f:23},
 tree:{z:B,c:[1356,680,128,192],i:['quest',1419,792,.86],l:[1420,836],t:[1470,690],f:24},
@@ -94,7 +94,7 @@ const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,m=>({'&
 const HERE=[1560,612], Y=475, L=646;
 const N={here:HERE,r1:[1410,604],y1:[1410,Y],y2:[1470,449],hw:[1728,447],w0:[1118,458],g1:[910,Y],g0:[910,L],h2:[1500,L],
  c0:[450,L],c1:[450,500],ct:[450,384],h1:[330,L+16],h0:[200,L+16],fe:[1000,L],ex:[1000,710],ra:[1410,L],
- register:[1722,662],rg0:[1644,662],courses:[1648,546],redeem:[1570,447],toilet:[478,384],panels:[558,L+16],lpanels:[558,L],wishing:[1118,452],obstacle:[1245,462],soccer:[1062,462],foosball:[692,610],castle:[414,500],five:[200,712],jenga:[330,712],
+ register:[1722,662],rg0:[1644,662],courses:[1648,546],redeem:[1570,447],toilet:[478,384],panels:[558,L+16],lpanels:[558,L],wishing:[1118,452],obstacle:[1221,462],soccer:[1038,462],foosball:[692,610],castle:[414,500],five:[200,712],jenga:[330,712],
  glitter:[678,L+16],lglitter:[678,L],ketupat:[782,L+16],lketupat:[782,L],badge:[886,L+16],lbadge:[886,L],chess:[1136,L+16],lchess:[1136,L],xiangqi:[1278,L+16],lxiangqi:[1278,L],tree:[1420,L+16],ltree:[1420,L],photo:[1562,L+16],lphoto:[1562,L]};
 const E='here-r1 here-courses here-rg0 rg0-register here-lphoto here-h2 r1-y1 r1-ra y1-y2 y2-redeem redeem-hw y1-obstacle obstacle-w0 w0-wishing w0-soccer soccer-g1 g1-g0 c0-c1 c1-castle c1-ct ct-toilet c0-h1 h1-h0 h1-jenga h0-five c0-lpanels lpanels-lglitter lglitter-lketupat lketupat-lbadge lbadge-g0 lglitter-foosball g0-fe fe-ex fe-lchess lchess-lxiangqi lxiangqi-ra ra-ltree ltree-h2 h2-lphoto lphoto-register lglitter-glitter lketupat-ketupat lbadge-badge lchess-chess lxiangqi-xiangqi ltree-tree lphoto-photo lpanels-panels'.split(' ').map(e=>e.split('-'));
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
@@ -203,4 +203,4 @@ function qrSVG(text,logo){const q=qrcode(0,logo?'H':'M');q.addData(text,'Byte');
 /* small lines for the cards: zone name, and who runs the booth */
 const zoneChip=i=>MAP[i].z?`<span class="chip" style="background:${ZONE[MAP[i].z].band}">${esc(SCREEN[lang].zones[MAP[i].z])}</span>`:'';
 const subLine=i=>{const b=BOOTHS[i][lang],p=b.by&&PARTNERS[b.by];return(b.sub?`<span>${esc(b.sub)}</span>`:'')+(p?`<span class="by">${esc(SCREEN[lang].by)}${p.logo?`<img src="${esc(p.logo)}" alt="${esc(p.name)}">`:esc(p.name)}</span>`:'')};
-const MAP_V=14;
+const MAP_V=15;
