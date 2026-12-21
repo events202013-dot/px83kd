@@ -14,14 +14,14 @@ const SCREEN = {
         zones:{ heritage:'Heritage Discovery Village', roots:'Roots & Crafts Pavilion', wishes:'Our Wishes, Our Future', bloom:'Tomorrow in Bloom' }, by:'by ' },
   zh: { ai:'内容由人工智能（AI）翻译，部分翻译可能不够准确。', title:'活动\n地图', hint:'点一点摊位，了解更多', here:'您在这里！', back:'关闭',
         know:'您知道吗？', 
-        scan:'扫一扫，把地图带着走', scanCard:'扫一扫，领取电子集章卡', cardReward:'免费领取杨协成（Yeo\'s）饮料 + 幸运转盘', stock:'送完即止', yuu:'扫码领\n10 {yuu}\n积分', scanTo:'扫一扫，领取电子集章卡', noqr:'工作人员：请在 settings.js 填入手机网站地址', source:'资料来源：',
+        scan:'扫一扫，把地图带着走', scanCard:'扫一扫，领取电子集章卡', cardReward:'领取杨协成（Yeo\'s）免费饮料及一次幸运转盘机会', stock:'送完即止', yuu:'扫码领\n10 {yuu}\n积分', scanTo:'扫一扫，领取电子集章卡', noqr:'工作人员：请在 settings.js 填入手机网站地址', source:'资料来源：',
         stage:'舞台', fire:'紧急出口', ssg:'ServiceSG Centre', arena:['此路通往','Arena','@ OTH'], hawker:['此路通往','小贩中心'], exit:['ServiceSG 出口','非紧急','逃生出口'], corridor:'走廊',
-        zones:{ heritage:'文化遗产探索村', roots:'寻根手艺馆', wishes:'我们的心愿，我们的未来', bloom:'明日绽放' }, by:'合作伙伴：' },
+        zones:{ heritage:'文化遗产探索村', roots:'传统手艺体验馆', wishes:'共同心愿，共创未来', bloom:'明日绽放' }, by:'合作伙伴：' },
   ms: { ai:'Terjemahan dijana oleh AI dan mungkin kurang tepat.',
         title:'Peta\nAcara', hint:'Tekan mana-mana reruai untuk ketahui lebih lanjut', here:'Anda di sini!', back:'Tutup',
         know:'Tahukah anda?', scan:'Imbas untuk peta di telefon anda', scanCard:'Imbas untuk kad setem digital anda', cardReward:'Dapatkan minuman Yeo\'s PERCUMA + putaran bertuah', stock:'Selagi stok masih ada', yuu:'Imbas untuk\n10 mata {yuu}', scanTo:'Imbas untuk kad setem digital anda', noqr:'Petugas: masukkan alamat laman web telefon dalam settings.js', source:'Sumber: ',
         stage:'Pentas', fire:'Pintu kecemasan', ssg:'ServiceSG Centre', arena:['Arah ke','Arena','@ OTH'], hawker:['Arah ke','Pusat','Penjaja'], exit:['Pintu ServiceSG','BUKAN pintu','KECEMASAN'], corridor:'Koridor',
-        zones:{ heritage:'Kampung Warisan Melayu', roots:'Anjung Warisan & Kraftangan', wishes:'Aspirasi Kita, Masa Depan Kita', bloom:'Masa hadapan yang Mekar' }, by:'oleh ' },
+        zones:{ heritage:'Kampung Penemuan Warisan', roots:'Anjung Warisan & Kraftangan', wishes:'Aspirasi Kita, Masa Depan Kita', bloom:'Masa hadapan yang Mekar' }, by:'oleh ' },
   ta: { ai:'மொழிபெயர்ப்புகள் AI மூலம் செய்யப்பட்டவை; தவறுகள் இருக்கலாம்.',
         title:'நிகழ்வு\nவரைபடம்', hint:'மேலும் அறிய ஒரு கூடத்தைத் தொடுங்கள்', here:'நீங்கள் இங்கே!', back:'மூடு',
         know:'உங்களுக்குத் தெரியுமா?', scan:'வரைபடத்தைக் கைப்பேசியில் பெற வருடுங்கள்', scanCard:'உங்கள் மின்னிலக்க முத்திரை அட்டையைப் பெற வருடுங்கள்', cardReward:'இலவச Yeo\'s பானம் + அதிர்ஷ்டச் சுழற்சி பெறுங்கள்', stock:'இருப்பு உள்ளவரை மட்டுமே', yuu:'10 {yuu}\nபுள்ளிகளைப் பெற\nவருடுங்கள்', scanTo:'மின்னிலக்க முத்திரை அட்டைக்கு வருடுங்கள்', noqr:'பணியாளர்: settings.js கோப்பில் இணைய முகவரியைச் சேர்க்கவும்', source:'ஆதாரம்: ',
@@ -38,7 +38,7 @@ const PHONE = {
         gps:'Find me with GPS', gpsWait:'Finding you…', gpsBad:'GPS is not precise enough here. Tap the map where you are now.', gpsNo:'We could not get your location. Tap the map where you are now.', gpsOk:'GPS position, accurate to about', me:'GPS position',
         getting:'Not at Our Tampines Hub yet?', maps:'Open directions in Google Maps', sign:'Scan here to find your way to the next booth' },
   zh: { you:'您在', go:'您要去', big:'地图大屏幕', spot:'地图上的位置', tapMap:'点一点地图', tapYou:'请在地图上点您现在的位置', tapGo:'再点您想去的摊位', ready:'跟着粉红点走',
-        take:'带我去', imHere:'我在这里', showWay:'看路线', change:'点这里更改', choose:'点这里选择', nowMap:'现在点地图', none:'还没选择', hello:'欢迎', instr:'使用说明', g0:'认识各个主题区', g0s:'每个主题区在地图上都有自己的颜色。', zoneText:{ heritage:'看淡滨尼照片，玩童年游戏', roots:'动手做徽章、Rangoli 和马来粽', wishes:'写下您对未来的心愿', bloom:'机器人、游戏和 AI 照相亭' }, help:'使用方法', next:'下一步', skip:'跳过', prev:'返回', begin:'打开地图',
+        take:'带我去', imHere:'我在这里', showWay:'看路线', change:'点这里更改', choose:'点这里选择', nowMap:'现在点地图', none:'还没选择', hello:'欢迎参与', instr:'使用说明', g0:'探索各大主题区', g0s:'每个主题区在地图上都有自己的颜色。', zoneText:{ heritage:'回顾淡滨尼昔日风貌，重温童年游戏', roots:'体验徽章制作、印度彩绘(Rangoli) 及制作马来粽', wishes:'写下您对未来的美好期望。', bloom:'体验机器人、有趣的游戏和AI拍照亭。' }, help:'使用指南', next:'下一步', skip:'跳过', prev:'返回', begin:'打开地图',
         g1:'轻松找路', g1s:['点“您在”，再点地图上您现在的位置。','点一个摊位看介绍，再点“带我去”。','跟着粉红点走，就能到达。'],
         g2:'找离您最近的摊位', g2s:['到了摊位，就点“我到了”。','地图下方会显示离您最近、还没去过的摊位。'],
         same:'您已经在这里。请点另一个摊位。', outside:'请点活动范围内的位置。', swipe:'左右滑动地图，查看更多', whole:'看全图', zoom:'放大', services:'活动服务', more:'更多游戏', list:'所有摊位', arrived:'我到了', near:'离您最近', done:'去过了',
@@ -186,4 +186,4 @@ const BOOTHS = {
     ms:{ name:'Bola Sepak Meja', label:'Bola Sepak\nMeja', about:'Ajak rakan, pusingkan rod dan jaringkan gol. Terdapat 3 meja untuk dimainkan.' },
     ta:{ name:'மேசைக் காற்பந்து', label:'மேசைக் காற்பந்து', about:'நண்பருடன் சேர்ந்து, கம்பிகளைச் சுழற்றி கோல் போடுங்கள். விளையாட 3 மேசைகள் உள்ளன.' } }
 };
-const WORDS_V=16;
+const WORDS_V=17;
