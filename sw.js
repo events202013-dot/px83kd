@@ -1,7 +1,7 @@
 /* Saves the phone map on the visitor's phone, so it opens without a signal.
    Each version is saved as one complete set. A new version is used only once all of it has arrived, so old and new files never mix.
    For every update, raise the number in BOX. */
-const BOX='event-map-18', FILES=['./','settings.js?v=18','words.js?v=18','map.js?v=18','map.css?v=18','phone.css?v=18','display.woff2?v=18','cond.woff2?v=18','body.woff2?v=18','ta-body.woff2?v=18','ta-cond.woff2?v=18','ta-display.woff2?v=18','body-sc-phone.woff2?v=18','cond-sc-phone.woff2?v=18','display-sc-phone.woff2?v=18','top.jpg?v=18'];
+const BOX='event-map-19', FILES=['./','settings.js?v=19','words.js?v=19','map.js?v=19','map.css?v=19','phone.css?v=19','display.woff2?v=19','cond.woff2?v=19','body.woff2?v=19','ta-body.woff2?v=19','ta-cond.woff2?v=19','ta-display.woff2?v=19','body-sc-phone.woff2?v=19','cond-sc-phone.woff2?v=19','display-sc-phone.woff2?v=19','top.jpg?v=19'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(BOX).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>/^event-map-\d+$/.test(x)&&x!==BOX).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||/ok\.png|tv\.|-tv|signs/.test(u.pathname))return;

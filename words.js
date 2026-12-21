@@ -16,7 +16,7 @@ const SCREEN = {
         know:'您知道吗？', 
         scan:'扫一扫，把地图带着走', scanCard:'扫一扫，领取电子集章卡', cardReward:'领取杨协成（Yeo\'s）免费饮料及一次幸运转盘机会', stock:'送完即止', yuu:'扫码领\n10 {yuu}\n积分', scanTo:'扫一扫，领取电子集章卡', noqr:'工作人员：请在 settings.js 填入手机网站地址', source:'资料来源：',
         stage:'舞台', fire:'紧急出口', ssg:'ServiceSG Centre', arena:['此路通往','Arena','@ OTH'], hawker:['此路通往','小贩中心'], exit:['ServiceSG 出口','非紧急','逃生出口'], corridor:'走廊',
-        zones:{ heritage:'文化遗产探索村', roots:'传统手艺体验馆', wishes:'共同心愿，共创未来', bloom:'明日绽放' }, by:'合作伙伴：' },
+        zones:{ heritage:'文化遗产探索村', roots:'传统手艺体验馆', wishes:'共同心愿，共创未来', bloom:'绽放明日' }, by:'合作伙伴：' },
   ms: { ai:'Terjemahan dijana oleh AI dan mungkin kurang tepat.',
         title:'Peta\nAcara', hint:'Tekan mana-mana reruai untuk ketahui lebih lanjut', here:'Anda di sini!', back:'Tutup',
         know:'Tahukah anda?', scan:'Imbas untuk peta di telefon anda', scanCard:'Imbas untuk kad setem digital anda', cardReward:'Dapatkan minuman Yeo\'s PERCUMA + putaran bertuah', stock:'Selagi stok masih ada', yuu:'Imbas untuk\n10 mata {yuu}', scanTo:'Imbas untuk kad setem digital anda', noqr:'Petugas: masukkan alamat laman web telefon dalam settings.js', source:'Sumber: ',
@@ -186,4 +186,4 @@ const BOOTHS = {
     ms:{ name:'Bola Sepak Meja', label:'Bola Sepak\nMeja', about:'Ajak rakan, pusingkan rod dan jaringkan gol. Terdapat 3 meja untuk dimainkan.' },
     ta:{ name:'மேசைக் காற்பந்து', label:'மேசைக் காற்பந்து', about:'நண்பருடன் சேர்ந்து, கம்பிகளைச் சுழற்றி கோல் போடுங்கள். விளையாட 3 மேசைகள் உள்ளன.' } }
 };
-const WORDS_V=18;
+const WORDS_V=19;
