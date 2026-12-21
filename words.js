@@ -9,23 +9,23 @@
 const SCREEN = {
   en: { ai:'Translations are done by AI and may contain inaccuracies.', title:'Event\nMap', hint:'Tap any booth to find out more', here:'You are here!', back:'Close',
         know:'Did you know?', 
-        scan:'Scan for the map on your phone', scanTo:'Scan for the route on your phone', noqr:'Staff: add the phone website address in settings.js', source:'Source: ',
-        stage:'Stage', fire:'Fire escape', ssg:'ServiceSG Centre Our Tampines Hub', arena:['This way','to Arena','@ OTH'], hawker:['This way','to Hawker','Centre'], exit:['ServiceSG exit','NOT for','ESCAPE'], corridor:'Corridor',
+        scan:'Scan for the map on your phone', scanCard:'Scan for your digital stamp card', cardReward:'Get a FREE Yeo\'s drink + Lucky Spin', stock:'While stocks last', yuu:'Scan for\n10 {yuu}\npoints', scanTo:'Scan for the route on your phone', noqr:'Staff: add the phone website address in settings.js', source:'Source: ',
+        stage:'Stage', fire:'Fire escape', ssg:'ServiceSG Centre', arena:['This way','to Arena','@ OTH'], hawker:['This way','to Hawker','Centre'], exit:['ServiceSG exit','NOT for','ESCAPE'], corridor:'Corridor',
         zones:{ heritage:'Heritage Discovery Village', roots:'Roots & Crafts Pavilion', wishes:'Our Wishes, Our Future', bloom:'Tomorrow in Bloom' }, by:'by ' },
   zh: { ai:'翻译由人工智能（AI）完成，可能有不准确之处。', title:'活动\n地图', hint:'点一点摊位，了解更多', here:'您在这里！', back:'关闭',
         know:'您知道吗？', 
-        scan:'扫一扫，把地图带着走', scanTo:'扫一扫，用手机看路线', noqr:'工作人员：请在 settings.js 填入手机网站地址', source:'资料来源：',
-        stage:'舞台', fire:'紧急出口', ssg:'ServiceSG Centre Our Tampines Hub', arena:['此路通往','Arena','@ OTH'], hawker:['此路通往','小贩中心'], exit:['ServiceSG 出口','非紧急','逃生出口'], corridor:'走廊',
+        scan:'扫一扫，把地图带着走', scanCard:'扫一扫，领取电子集章卡', cardReward:'免费领取杨协成（Yeo\'s）饮料 + 幸运转盘', stock:'送完即止', yuu:'扫码领\n10 {yuu}\n积分', scanTo:'扫一扫，用手机看路线', noqr:'工作人员：请在 settings.js 填入手机网站地址', source:'资料来源：',
+        stage:'舞台', fire:'紧急出口', ssg:'ServiceSG Centre', arena:['此路通往','Arena','@ OTH'], hawker:['此路通往','小贩中心'], exit:['ServiceSG 出口','非紧急','逃生出口'], corridor:'走廊',
         zones:{ heritage:'文化遗产探索村', roots:'寻根手艺馆', wishes:'我们的心愿，我们的未来', bloom:'明日绽放' }, by:'合作伙伴：' },
   ms: { ai:'Terjemahan dilakukan oleh AI dan mungkin terdapat ketidaktepatan.',
         title:'Peta\nAcara', hint:'Sentuh mana-mana gerai untuk maklumat lanjut', here:'Anda di sini!', back:'Tutup',
-        know:'Tahukah anda?', scan:'Imbas untuk peta di telefon anda', scanTo:'Imbas untuk laluan di telefon anda', noqr:'Petugas: masukkan alamat laman web telefon dalam settings.js', source:'Sumber: ',
-        stage:'Pentas', fire:'Pintu kecemasan', ssg:'ServiceSG Centre Our Tampines Hub', arena:['Arah ke','Arena','@ OTH'], hawker:['Arah ke','Pusat','Penjaja'], exit:['Pintu ServiceSG','BUKAN pintu','KECEMASAN'], corridor:'Koridor',
+        know:'Tahukah anda?', scan:'Imbas untuk peta di telefon anda', scanCard:'Imbas untuk kad setem digital anda', cardReward:'Dapatkan minuman Yeo\'s PERCUMA + putaran bertuah', stock:'Selagi stok masih ada', yuu:'Imbas untuk\n10 mata {yuu}', scanTo:'Imbas untuk laluan di telefon anda', noqr:'Petugas: masukkan alamat laman web telefon dalam settings.js', source:'Sumber: ',
+        stage:'Pentas', fire:'Pintu kecemasan', ssg:'ServiceSG Centre', arena:['Arah ke','Arena','@ OTH'], hawker:['Arah ke','Pusat','Penjaja'], exit:['Pintu ServiceSG','BUKAN pintu','KECEMASAN'], corridor:'Koridor',
         zones:{ heritage:'Kampung Penerokaan Warisan', roots:'Pavilion Akar & Kraf', wishes:'Hajat Kita, Masa Depan Kita', bloom:'Hari Esok yang Mekar' }, by:'oleh ' },
   ta: { ai:'மொழிபெயர்ப்புகள் AI மூலம் செய்யப்பட்டவை; தவறுகள் இருக்கலாம்.',
         title:'நிகழ்வு\nவரைபடம்', hint:'மேலும் அறிய ஒரு கூடத்தைத் தொடுங்கள்', here:'நீங்கள் இங்கே!', back:'மூடு',
-        know:'உங்களுக்குத் தெரியுமா?', scan:'வரைபடத்தைக் கைப்பேசியில் பெற வருடுங்கள்', scanTo:'வழியைக் கைப்பேசியில் காண வருடுங்கள்', noqr:'பணியாளர்: settings.js கோப்பில் இணைய முகவரியைச் சேர்க்கவும்', source:'ஆதாரம்: ',
-        stage:'மேடை', fire:'அவசர வழி', ssg:'ServiceSG Centre Our Tampines Hub', arena:['Arena','@ OTH','செல்லும்','வழி'], hawker:['உணவு','அங்காடி','நிலையம்','வழி'], exit:['ServiceSG வழி','அவசர வழி','அல்ல'], corridor:'நடைபாதை',
+        know:'உங்களுக்குத் தெரியுமா?', scan:'வரைபடத்தைக் கைப்பேசியில் பெற வருடுங்கள்', scanCard:'உங்கள் மின்னிலக்க முத்திரை அட்டையைப் பெற வருடுங்கள்', cardReward:'இலவச Yeo\'s பானம் + அதிர்ஷ்டச் சுழற்சி பெறுங்கள்', stock:'இருப்பு உள்ளவரை மட்டுமே', yuu:'10 {yuu}\nபுள்ளிகளைப் பெற\nவருடுங்கள்', scanTo:'வழியைக் கைப்பேசியில் காண வருடுங்கள்', noqr:'பணியாளர்: settings.js கோப்பில் இணைய முகவரியைச் சேர்க்கவும்', source:'ஆதாரம்: ',
+        stage:'மேடை', fire:'அவசர வழி', ssg:'ServiceSG Centre', arena:['Arena','@ OTH','செல்லும்','வழி'], hawker:['உணவு','அங்காடி','நிலையம்','வழி'], exit:['ServiceSG வழி','அவசர வழி','அல்ல'], corridor:'நடைபாதை',
         zones:{ heritage:'மரபுடைமைக் கிராமம்', roots:'வேர்கள் & கைவினைக் கூடம்', wishes:'நம் விருப்பங்கள், நம் எதிர்காலம்', bloom:'மலரும் நாளை' }, by:'வழங்குவோர்: ' }
 };
 /* words used only on the phone page and the printed booth signs */
@@ -66,11 +66,16 @@ const PARTNERS = {
 };
 /* sub = small line under the title      by = partner from the list above */
 const BOOTHS = {
+  courses: {
+    en:{ name:'Courses / Interest Groups / Community Volunteer', label:'Courses /\nInterest\nGroups /\nCommunity\nVolunteer', about:'Find out about courses and interest groups, and how you can volunteer in the community.' },
+    zh:{ name:'课程 / 兴趣小组 / 社区义工', label:'课程 /\n兴趣小组 /\n社区义工', about:'了解各种课程和兴趣小组，以及如何参与社区义工服务。' },
+    ms:{ name:'Kursus / Kumpulan Minat / Sukarelawan Komuniti', label:'Kursus /\nKumpulan\nMinat /\nSukarelawan\nKomuniti', about:'Ketahui tentang kursus dan kumpulan minat, serta cara menjadi sukarelawan dalam komuniti.' },
+    ta:{ name:'பாடநெறிகள் / ஆர்வக் குழுக்கள் / சமூகத் தொண்டூழியர்', label:'பாடநெறிகள் /\nஆர்வக்\nகுழுக்கள் /\nசமூகத்\nதொண்டூழியர்', about:'பாடநெறிகள், ஆர்வக் குழுக்கள் பற்றியும், சமூகத்தில் தொண்டூழியம் செய்வது பற்றியும் அறிந்துகொள்ளுங்கள்.' } },
   register: {
-    en:{ name:'Registration Booth', label:'Registration', about:'Start here! Register for the event before you explore the booths.' },
-    zh:{ name:'登记处', label:'登记处', about:'从这里开始！请先登记，再去逛各个摊位。' },
-    ms:{ name:'Kaunter Pendaftaran', label:'Pendaftaran', about:'Mula di sini! Daftar dahulu sebelum meneroka gerai-gerai.' },
-    ta:{ name:'பதிவு முகப்பு', label:'பதிவு', about:'இங்கிருந்து தொடங்குங்கள்! கூடங்களைச் சுற்றிப் பார்ப்பதற்கு முன் பதிவு செய்யுங்கள்.' } },
+    en:{ name:'Information & Registration', label:'Information\n& Registration', about:'Start here! Register for the event before you explore the booths. Have a question? Our crew is here to help.' },
+    zh:{ name:'咨询与登记处', label:'咨询与\n登记处', about:'从这里开始！请先登记，再去逛各个摊位。有问题吗？工作人员很乐意为您解答。' },
+    ms:{ name:'Maklumat & Pendaftaran', label:'Maklumat &\nPendaftaran', about:'Mula di sini! Daftar dahulu sebelum meneroka gerai-gerai. Ada soalan? Petugas kami sedia membantu.' },
+    ta:{ name:'தகவல் & பதிவு', label:'தகவல் &\nபதிவு', about:'இங்கிருந்து தொடங்குங்கள்! கூடங்களைச் சுற்றிப் பார்ப்பதற்கு முன் பதிவு செய்யுங்கள். கேள்வி உள்ளதா? எங்கள் பணியாளர்கள் உதவுவார்கள்.' } },
   info: {
     en:{ name:'Information Booth', label:'Information', about:'Have a question? Our crew is here to help you find your way.' },
     zh:{ name:'咨询处', label:'咨询处', about:'有问题吗？工作人员很乐意为您带路和解答。' },
@@ -127,12 +132,12 @@ const BOOTHS = {
     ms:{ name:'Seni Gliter Rangoli', label:'Seni Gliter\nRangoli', about:'Hiasi diri dengan tatu gliter berkilauan yang diilhamkan oleh corak rangoli India.', fact:'Perkataan rangoli bermaksud susunan warna dalam bahasa Sanskrit.', src:'Lembaga Warisan Negara (NHB), Roots.gov.sg' },
     ta:{ name:'மின்னும் ரங்கோலிக் கலை', label:'மின்னும்\nரங்கோலிக்\nகலை', about:'இந்திய ரங்கோலிக் கோலங்களால் ஈர்க்கப்பட்ட மினுமினுப்பான டாட்டூவை அணியுங்கள்.', fact:'ரங்கோலி என்ற சொல் சமஸ்கிருதத்தில் வண்ணங்களின் வரிசை என்று பொருள்படும்.', src:'தேசிய மரபுடைமைக் கழகம் (NHB), Roots.gov.sg' } },
   ketupat: {
-    en:{ name:'Ketupat Ribbon Weaving', label:'Ketupat\nRibbon\nWeaving', about:'Try your hand at weaving a ketupat out of ribbon.',
+    en:{ name:'Ketupat Weaving', label:'Ketupat\nWeaving', about:'Try your hand at weaving a ketupat out of ribbon.',
          fact:'Ketupat is a rice cake cooked in a small pouch woven from young coconut leaves.', src:'National Heritage Board (NHB), Roots.gov.sg' },
-    zh:{ name:'缎带编织马来粽（Ketupat）', label:'缎带编织\n马来粽', about:'动手试试，用缎带编出马来粽。',
+    zh:{ name:'编织马来粽（Ketupat）', label:'编织\n马来粽', about:'动手试试，用缎带编出马来粽。',
          fact:'马来粽（ketupat）是把米装进嫩椰叶编成的小袋里煮成的米糕。', src:'国家文物局 (NHB) Roots.gov.sg' },
-    ms:{ name:'Anyaman Ketupat Reben', label:'Anyaman\nKetupat\nReben', about:'Cuba menganyam ketupat menggunakan reben.', fact:'Ketupat ialah nasi yang dimasak di dalam sarung kecil yang dianyam daripada daun kelapa muda.', src:'Lembaga Warisan Negara (NHB), Roots.gov.sg' },
-    ta:{ name:'ரிப்பன் கெத்துப்பாட் பின்னல்', label:'ரிப்பன்\nகெத்துப்பாட்\nபின்னல்', about:'ரிப்பனைக் கொண்டு கெத்துப்பாட் பின்னிப் பாருங்கள்.', fact:'கெத்துப்பாட் என்பது இளம் தென்னை ஓலையால் பின்னப்பட்ட சிறு உறையில் வேகவைக்கப்படும் அரிசி உணவு.', src:'தேசிய மரபுடைமைக் கழகம் (NHB), Roots.gov.sg' } },
+    ms:{ name:'Anyaman Ketupat', label:'Anyaman\nKetupat', about:'Cuba menganyam ketupat menggunakan reben.', fact:'Ketupat ialah nasi yang dimasak di dalam sarung kecil yang dianyam daripada daun kelapa muda.', src:'Lembaga Warisan Negara (NHB), Roots.gov.sg' },
+    ta:{ name:'கெத்துப்பாட் பின்னல்', label:'கெத்துப்பாட்\nபின்னல்', about:'ரிப்பனைக் கொண்டு கெத்துப்பாட் பின்னிப் பாருங்கள்.', fact:'கெத்துப்பாட் என்பது இளம் தென்னை ஓலையால் பின்னப்பட்ட சிறு உறையில் வேகவைக்கப்படும் அரிசி உணவு.', src:'தேசிய மரபுடைமைக் கழகம் (NHB), Roots.gov.sg' } },
 
   /* ----- Our Wishes, Our Future ----- */
   wishing: {
@@ -153,22 +158,22 @@ const BOOTHS = {
     ms:{ name:'Pertarungan Bola Sepak Robo', label:'Pertarungan Bola Sepak Robo', about:'Kawal robot, kejar bola dan jaringkan gol!' },
     ta:{ name:'ரோபோ காற்பந்து மோதல்', label:'ரோபோ காற்பந்து மோதல்', about:'ரோபோவை இயக்கி, பந்தைத் துரத்தி, கோல் போடுங்கள்!' } },
   xiangqi: {
-    en:{ name:'Robot Chinese Chess', label:'Robot\nChinese\nChess', by:'sensetime', about:'Sit down for a game of Chinese chess (xiangqi) with a robot.',
+    en:{ name:'AI Chinese Chess', label:'AI\nChinese\nChess', by:'sensetime', about:'Sit down for a game of Chinese chess (xiangqi) with a robot.',
          fact:'The cannon can only capture a piece when there is another piece in between.', src:'National Heritage Board (NHB), Roots.gov.sg' },
-    zh:{ name:'机器人中国象棋', label:'机器人\n中国象棋', by:'sensetime', about:'坐下来，和机器人下一盘中国象棋。',
+    zh:{ name:'AI 中国象棋', label:'AI\n中国象棋', by:'sensetime', about:'坐下来，和机器人下一盘中国象棋。',
          fact:'“炮”吃子时，中间必须隔着另一枚棋子。', src:'国家文物局 (NHB) Roots.gov.sg' },
-    ms:{ name:'Catur Cina Robot', label:'Catur Cina\nRobot', about:'Duduk dan bermain catur Cina (xiangqi) dengan robot.', by:'sensetime', fact:'Meriam hanya boleh menangkap buah lain jika ada satu buah di antaranya.', src:'Lembaga Warisan Negara (NHB), Roots.gov.sg' },
-    ta:{ name:'ரோபோ சீனச் சதுரங்கம்', label:'ரோபோ\nசீனச்\nசதுரங்கம்', about:'ரோபோவுடன் சீனச் சதுரங்கம் (xiangqi) விளையாடுங்கள்.', by:'sensetime', fact:'இடையில் இன்னொரு காய் இருந்தால் மட்டுமே பீரங்கிக் காய் எதிர்க் காயை வெட்ட முடியும்.', src:'தேசிய மரபுடைமைக் கழகம் (NHB), Roots.gov.sg' } },
+    ms:{ name:'Catur Cina AI', label:'Catur Cina\nAI', about:'Duduk dan bermain catur Cina (xiangqi) dengan robot.', by:'sensetime', fact:'Meriam hanya boleh menangkap buah lain jika ada satu buah di antaranya.', src:'Lembaga Warisan Negara (NHB), Roots.gov.sg' },
+    ta:{ name:'AI சீனச் சதுரங்கம்', label:'AI\nசீனச்\nசதுரங்கம்', about:'ரோபோவுடன் சீனச் சதுரங்கம் (xiangqi) விளையாடுங்கள்.', by:'sensetime', fact:'இடையில் இன்னொரு காய் இருந்தால் மட்டுமே பீரங்கிக் காய் எதிர்க் காயை வெட்ட முடியும்.', src:'தேசிய மரபுடைமைக் கழகம் (NHB), Roots.gov.sg' } },
   tree: {
-    en:{ name:'Tampines Tree Quest', label:'Tampines\nTree Quest', about:'Play our game! Collect all 3 tree parts and grow our Tampines Tree.' },
-    zh:{ name:'淡滨尼大树寻宝', label:'淡滨尼\n大树寻宝', about:'一起来玩游戏！集齐树的3个部分，让我们的淡滨尼大树茁壮成长。' },
-    ms:{ name:'Tampines Tree Quest', label:'Tampines\nTree Quest', about:'Main permainan kami! Kumpulkan ketiga-tiga bahagian pokok dan tumbuhkan Pokok Tampines kita.' },
-    ta:{ name:'Tampines Tree Quest', label:'Tampines\nTree Quest', about:'எங்கள் விளையாட்டை விளையாடுங்கள்! மரத்தின் 3 பாகங்களையும் சேகரித்து, நமது தெம்பனிஸ் மரத்தை வளருங்கள்.' } },
+    en:{ name:'Tampines AI Tree Quest', label:'Tampines\nAI Tree Quest', about:'Play our game! Collect all 3 tree parts and grow our Tampines Tree.' },
+    zh:{ name:'淡滨尼 AI 大树寻宝', label:'淡滨尼\nAI 大树寻宝', about:'一起来玩游戏！集齐树的3个部分，让我们的淡滨尼大树茁壮成长。' },
+    ms:{ name:'Tampines AI Tree Quest', label:'Tampines\nAI Tree Quest', about:'Main permainan kami! Kumpulkan ketiga-tiga bahagian pokok dan tumbuhkan Pokok Tampines kita.' },
+    ta:{ name:'Tampines AI Tree Quest', label:'Tampines\nAI Tree Quest', about:'எங்கள் விளையாட்டை விளையாடுங்கள்! மரத்தின் 3 பாகங்களையும் சேகரித்து, நமது தெம்பனிஸ் மரத்தை வளருங்கள்.' } },
   chess: {
-    en:{ name:'Robot English Chess', label:'Robot\nEnglish\nChess', by:'sensetime', about:'Plan your moves and challenge a robot to a game of English chess.' },
-    zh:{ name:'机器人国际象棋', label:'机器人\n国际象棋', by:'sensetime', about:'想好每一步，和机器人下一盘国际象棋。' },
-    ms:{ name:'Catur Inggeris Robot', label:'Catur Inggeris\nRobot', about:'Rancang langkah anda dan cabar robot bermain catur Inggeris.', by:'sensetime' },
-    ta:{ name:'ரோபோ ஆங்கிலச் சதுரங்கம்', label:'ரோபோ\nஆங்கிலச்\nசதுரங்கம்', about:'உங்கள் நகர்வுகளைத் திட்டமிட்டு, ஆங்கிலச் சதுரங்கத்தில் ரோபோவுக்குச் சவால் விடுங்கள்.', by:'sensetime' } },
+    en:{ name:'AI English Chess', label:'AI\nEnglish\nChess', by:'sensetime', about:'Plan your moves and challenge a robot to a game of English chess.' },
+    zh:{ name:'AI 国际象棋', label:'AI\n国际象棋', by:'sensetime', about:'想好每一步，和机器人下一盘国际象棋。' },
+    ms:{ name:'Catur Inggeris AI', label:'Catur Inggeris\nAI', about:'Rancang langkah anda dan cabar robot bermain catur Inggeris.', by:'sensetime' },
+    ta:{ name:'AI ஆங்கிலச் சதுரங்கம்', label:'AI\nஆங்கிலச்\nசதுரங்கம்', about:'உங்கள் நகர்வுகளைத் திட்டமிட்டு, ஆங்கிலச் சதுரங்கத்தில் ரோபோவுக்குச் சவால் விடுங்கள்.', by:'sensetime' } },
   photo: {
     en:{ name:'AI Photobooth', label:'AI\nPhotobooth', sub:'Dress Up Through Time', by:'eltov', about:'Dress up through time at our interactive photo booth, and see how AI transforms your photo.' },
     zh:{ name:'AI 照相亭', label:'AI\n照相亭', sub:'穿越时空变装', by:'eltov', about:'在互动照相亭里穿越时空变装，看看人工智能如何为您的照片变身。' },
@@ -181,4 +186,4 @@ const BOOTHS = {
     ms:{ name:'Bola Sepak Meja', label:'Bola Sepak Meja', about:'Ajak rakan, pusingkan rod dan jaringkan gol. Terdapat 3 meja untuk dimainkan.' },
     ta:{ name:'மேசைக் காற்பந்து', label:'மேசைக் காற்பந்து', about:'நண்பருடன் சேர்ந்து, கம்பிகளைச் சுழற்றி கோல் போடுங்கள். விளையாட 3 மேசைகள் உள்ளன.' } }
 };
-const WORDS_V=11;
+const WORDS_V=12;
