@@ -38,7 +38,7 @@ const PHONE = {
         gps:'Find me with GPS', gpsWait:'Finding you…', gpsBad:'GPS is not precise enough here. Tap the map where you are now.', gpsNo:'We could not get your location. Tap the map where you are now.', gpsOk:'GPS position, accurate to about', me:'GPS position',
         getting:'Not at Our Tampines Hub yet?', maps:'Open directions in Google Maps', sign:'Scan here to find your way to the next booth' },
   zh: { you:'您在', go:'您要去', big:'地图大屏幕', spot:'地图上的位置', tapMap:'点一点地图', tapYou:'请在地图上点您现在的位置', tapGo:'再点您想去的摊位', ready:'跟着粉红点走',
-        take:'带我去', imHere:'我在这里', showWay:'看路线', change:'点这里更改', choose:'点这里选择', nowMap:'现在点地图', none:'还没选择', hello:'欢迎参与', instr:'使用说明', g0:'探索各大主题区', g0s:'每个主题区在地图上都有自己的颜色。', zoneText:{ heritage:'回顾淡滨尼昔日风貌，重温童年游戏', roots:'体验徽章制作、印度彩绘(Rangoli) 及制作马来粽', wishes:'写下您对未来的美好期望。', bloom:'体验机器人、有趣的游戏和AI拍照亭。' }, help:'使用指南', next:'下一步', skip:'跳过', prev:'返回', begin:'打开地图',
+        take:'带我去', imHere:'我在这里', showWay:'看路线', change:'点这里更改', choose:'点这里选择', nowMap:'现在点地图', none:'还没选择', hello:'欢迎参与', instr:'使用说明', g0:'探索各大主题区', g0s:'每个主题区在地图上都有自己的颜色。', zoneText:{ heritage:'回顾淡滨尼昔日风貌，重温童年游戏', roots:'体验微章制作、印度彩绘(Rangoli) 及制作马来粽', wishes:'写下您对未来的美好期望。', bloom:'体验机器人、有趣的游戏和AI拍照亭。' }, help:'使用指南', next:'下一步', skip:'跳过', prev:'返回', begin:'打开地图',
         g1:'轻松找路', g1s:['点“您在”，再点地图上您现在的位置。','点一个摊位看介绍，再点“带我去”。','跟着粉红点走，就能到达。'],
         g2:'找离您最近的摊位', g2s:['到了摊位，就点“我到了”。','地图下方会显示离您最近、还没去过的摊位。'],
         same:'您已经在这里。请点另一个摊位。', outside:'请点活动范围内的位置。', swipe:'左右滑动地图，查看更多', whole:'看全图', zoom:'放大', services:'活动服务', more:'更多游戏', list:'所有摊位', arrived:'我到了', near:'离您最近', done:'去过了',
@@ -186,4 +186,4 @@ const BOOTHS = {
     ms:{ name:'Bola Sepak Meja', label:'Bola Sepak\nMeja', about:'Ajak rakan, pusingkan rod dan jaringkan gol. Terdapat 3 meja untuk dimainkan.' },
     ta:{ name:'மேசைக் காற்பந்து', label:'மேசைக் காற்பந்து', about:'நண்பருடன் சேர்ந்து, கம்பிகளைச் சுழற்றி கோல் போடுங்கள். விளையாட 3 மேசைகள் உள்ளன.' } }
 };
-const WORDS_V=17;
+const WORDS_V=18;

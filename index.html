@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><title>Event map on your phone</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#A9E2FA">
-<link rel="stylesheet" href="phone.css?v=17"><link rel="stylesheet" href="map.css?v=17">
+<link rel="stylesheet" href="phone.css?v=18"><link rel="stylesheet" href="map.css?v=18">
 <style>
 html{background:#EFC9E2;-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100%;color:var(--ink);font:500 17px/1.45 MapBody,MapBodySC,"PingFang SC","Noto Sans SC",sans-serif;background:linear-gradient(180deg,#A9E2FA 0,#DCD0F0 330px,#F4C3E2 1100px,#F5CDBE 100%);overflow-x:hidden}
@@ -95,7 +95,7 @@ button:active>.act{filter:brightness(1.25)}
 [tabindex="-1"]:focus{outline:none}:focus-visible{outline:4px solid #7B3FE4;outline-offset:2px}
 #cal{padding:16px;margin-top:16px}#cal ol{padding-left:20px}#cal textarea{width:100%;height:150px;font:13px/1.4 monospace}#cal button{margin:0 8px 10px 0}
 </style></head><body>
-<header><img src="top.jpg?v=17" alt="Celebrating our roots, shaping our future. 31 December 2026 to 1 January 2027. Our Tampines Hub."><button id="help" type="button"><b aria-hidden="true">?</b><span></span></button></header>
+<header><img src="top.jpg?v=18" alt="Celebrating our roots, shaping our future. 31 December 2026 to 1 January 2027. Our Tampines Hub."><button id="help" type="button"><b aria-hidden="true">?</b><span></span></button></header>
 <main>
  <section id="cal" class="box" hidden></section>
  <section id="trip" class="box">
@@ -116,11 +116,11 @@ button:active>.act{filter:brightness(1.25)}
 <div id="lang" class="langs" role="group" aria-label="Language / 语言 / Bahasa / மொழி"><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="zh" lang="zh-Hans">中文</button><button type="button" data-l="ms" lang="ms">Melayu</button><button type="button" data-l="ta" lang="ta">தமிழ்</button></div>
 <div id="pop" role="dialog" aria-modal="true" aria-labelledby="pn" hidden><div id="sheet"></div></div>
 <div id="guide" role="dialog" aria-modal="true" aria-labelledby="gh" hidden><div id="gin"><p id="gtop"></p><div id="gmid"><div id="gl" class="langs" role="group" aria-label="Language / 语言 / Bahasa / மொழி"><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="zh" lang="zh-Hans">中文</button><button type="button" data-l="ms" lang="ms">Melayu</button><button type="button" data-l="ta" lang="ta">தமிழ்</button></div><h2 id="gh" tabindex="-1"></h2><div id="stage"></div><ol id="steps"></ol></div><div id="gfoot"><button id="gb" class="bt" type="button"></button><span id="pgs" aria-hidden="true"><i></i><i></i><i></i></span><button id="gn" class="bt hot" type="button"></button></div></div></div>
-<script src="settings.js?v=17"></script><script src="words.js?v=17"></script><script src="map.js?v=17"></script>
+<script src="settings.js?v=18"></script><script src="words.js?v=18"></script><script src="map.js?v=18"></script>
 <script>
 /* All files must come from the same version. If a phone ends up with a mix (for example while an update is being published),
    clear its saved copy and open the page again, up to 8 times. The version numbers are added when the folder is packed. */
-const PAGE_V=17, sameVersion=[typeof WORDS_V==='undefined'?0:WORDS_V,typeof MAP_V==='undefined'?0:MAP_V].every(v=>v===PAGE_V);
+const PAGE_V=18, sameVersion=[typeof WORDS_V==='undefined'?0:WORDS_V,typeof MAP_V==='undefined'?0:MAP_V].every(v=>v===PAGE_V);
 try{const n=+sessionStorage.getItem('map-mix')||0;if(sameVersion)sessionStorage.removeItem('map-mix');
  else if(n<8){sessionStorage.setItem('map-mix',n+1);(self.caches?caches.keys().then(k=>Promise.all(k.filter(x=>/^event-map-\d+$/.test(x)).map(x=>caches.delete(x)))):Promise.resolve()).catch(()=>{}).then(()=>new Promise(ok=>setTimeout(ok,n?2500:300))).then(()=>Promise.allSettled([location.href.split('#')[0],...[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(e=>e.src||e.href)].map(u=>fetch(u,{cache:'reload'})))).then(()=>location.reload())}}catch(e){}
 </script>
