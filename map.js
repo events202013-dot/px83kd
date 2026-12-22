@@ -203,4 +203,4 @@ function qrSVG(text,logo){const q=qrcode(0,logo?'H':'M');q.addData(text,'Byte');
 /* small lines for the cards: zone name, and who runs the booth */
 const zoneChip=i=>MAP[i].z?`<span class="chip" style="background:${ZONE[MAP[i].z].band}">${esc(SCREEN[lang].zones[MAP[i].z])}</span>`:'';
 const subLine=i=>{const b=BOOTHS[i][lang],p=b.by&&PARTNERS[b.by];return(b.sub?`<span>${esc(b.sub)}</span>`:'')+(p?`<span class="by">${esc(SCREEN[lang].by)}${p.logo?`<img src="${esc(p.logo)}" alt="${esc(p.name)}">`:esc(p.name)}</span>`:'')};
-const MAP_V=20;
+const MAP_V=21;

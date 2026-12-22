@@ -19,7 +19,7 @@ const SCREEN = {
         zones:{ heritage:'文化遗产探索村', roots:'传统手艺体验馆', wishes:'共同心愿，共创未来', bloom:'绽放明日' }, by:'合作伙伴：' },
   ms: { ai:'Terjemahan dijana oleh AI dan mungkin kurang tepat.',
         title:'Peta\nAcara', hint:'Tekan mana-mana reruai untuk maklumat lanjut', here:'Anda di sini!', back:'Tutup',
-        know:'Tahukah anda?', scan:'Imbas untuk peta di telefon anda', scanCard:'Imbas untuk kad setem digital anda', cardReward:'Dapatkan minuman Yeo\'s PERCUMA + cabutan bertuah', stock:'Selagi stok masih ada', yuu:'Imbas untuk\n10 mata {yuu}', scanTo:'Imbas untuk kad setem digital anda', noqr:'Petugas: masukkan alamat laman web telefon dalam settings.js', source:'Sumber: ',
+        know:'Tahukah anda?', scan:'Imbas untuk peta di telefon anda', scanCard:'Imbas untuk kad setem digital anda', cardReward:'Dapatkan minuman Yeo\'s PERCUMA + putaran bertuah', stock:'Selagi stok masih ada', yuu:'Imbas untuk\n10 mata {yuu}', scanTo:'Imbas untuk kad setem digital anda', noqr:'Petugas: masukkan alamat laman web telefon dalam settings.js', source:'Sumber: ',
         stage:'Pentas', fire:'Pintu kecemasan', ssg:'ServiceSG Centre', arena:['Arah ke','Arena','@ OTH'], hawker:['Ke Pusat','Penjaja'], exit:['Pintu ServiceSG','BUKAN pintu','KECEMASAN'], corridor:'Koridor',
         zones:{ heritage:'Kampung Penemuan Warisan', roots:'Anjung Warisan & Kraftangan', wishes:'Aspirasi Kita, Masa Depan Kita', bloom:'Masa hadapan yang Mekar' }, by:'oleh ' },
   ta: { ai:'மொழிபெயர்ப்புகள் AI மூலம் செய்யப்பட்டவை; தவறுகள் இருக்கலாம்.',
@@ -186,4 +186,4 @@ const BOOTHS = {
     ms:{ name:'Bola Sepak Meja (Foosball)', label:'Bola Sepak\nMeja\n(Foosball)', about:'Ajak rakan, pusingkan rod dan jaringkan gol. Terdapat 3 meja untuk dimainkan.' },
     ta:{ name:'மேசைக் காற்பந்து', label:'மேசைக் காற்பந்து', about:'நண்பருடன் சேர்ந்து, கம்பிகளைச் சுழற்றி கோல் போடுங்கள். விளையாட 3 மேசைகள் உள்ளன.' } }
 };
-const WORDS_V=20;
+const WORDS_V=21;
