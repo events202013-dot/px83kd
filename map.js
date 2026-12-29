@@ -153,7 +153,7 @@ function drawMap(){
  <!-- zones -->
  ${AREAS.map(([z,d])=>`<path d="${d}" fill="${ZONE[z].tint}" stroke="${ZONE[z].band}" stroke-width="6"/>`).join('')}
  
-  ${[['arena',64,556,-1],['hawker',1856,316,1]].map(([k,x,y,d])=>`<g transform="translate(${x} ${y})">${T[k].map((t,i)=>`<text class="n" y="${i*30}" data-max="98" style="font-size:25px;fill:${INK}">${esc(t)}</text>`).join('')}<path transform="translate(0 ${T[k].length*30+4}) scale(${d} 1)" d="M-32,0H30M14,-15L32,0L14,15" fill="none" stroke="#6531B4" stroke-width="8"/></g>`).join('')}
+  ${[['arena',64,556,-1],['hawker',1856,316,1]].map(([k,x,y,d])=>`<g transform="translate(${x} ${y})">${T[k].map((t,i)=>`<text class="n" y="${i*30}" data-max="98" data-grp="${k}" style="font-size:25px;fill:${INK}">${esc(t)}</text>`).join('')}<path transform="translate(0 ${T[k].length*30+4}) scale(${d} 1)" d="M-32,0H30M14,-15L32,0L14,15" fill="none" stroke="#6531B4" stroke-width="8"/></g>`).join('')}
   </g>
   <g id="booths" stroke="${INK}" stroke-linejoin="round" stroke-linecap="round" stroke-width="3">${[...ids].sort((p,q)=>(MAP[q].c||MAP[q].s)[0]-(MAP[p].c||MAP[p].s)[0]).map(booth).join('')}</g>
  <g id="zones" stroke="${INK}" stroke-linejoin="round">${AREAS.map(([z,,x,y],k)=>`<g class="zs" transform="translate(${x} ${y})" data-z="${z}" data-k="${k}"></g>`).join('')}</g>
@@ -186,7 +186,9 @@ function tags(){document.querySelectorAll('.lab').forEach(g=>tag(g,g.dataset.t,g
  document.querySelectorAll('.zs').forEach(g=>{const z=ZONE[g.dataset.z],t=SCREEN[lang].zones[g.dataset.z],two=g.dataset.k==='1';tag(g,two?twoLines(t):t,two?(lang==='zh'?22:18):lang==='zh'?26:21,'#FFFAF3',false,false,ZW[g.dataset.k]);g.firstElementChild.setAttribute('stroke-width',5);g.firstElementChild.setAttribute('stroke',z.band);g.querySelectorAll('text').forEach(t=>t.style.fill=z.band)});
  const h=$('#hl'),f=startPoint()[0]>1540;const up=start==='here'; // on the TV spot the label sits above the pin
  h.setAttribute('transform',up?'translate(0 -126)':`translate(${f?-38:38} -58)`);tag(h,SCREEN[lang].here,34,'#E5286B',!up,f,up?206:260);
- document.querySelectorAll('#map [data-max]').forEach(t=>{let z=+(t.dataset.s=t.dataset.s||parseFloat(t.style.fontSize));t.style.fontSize=z+'px';while(z>11&&t.getComputedTextLength()>+t.dataset.max){z-=1;t.style.fontSize=z+'px'}})}
+ document.querySelectorAll('#map [data-max]').forEach(t=>{let z=+(t.dataset.s=t.dataset.s||parseFloat(t.style.fontSize));t.style.fontSize=z+'px';while(z>11&&t.getComputedTextLength()>+t.dataset.max){z-=1;t.style.fontSize=z+'px'}});
+ /* lines of one sign share one size, so short words do not look bigger than long ones */
+ const g={};document.querySelectorAll('#map [data-grp]').forEach(t=>{const k=t.dataset.grp;g[k]=Math.min(g[k]||99,parseFloat(t.style.fontSize))});document.querySelectorAll('#map [data-grp]').forEach(t=>t.style.fontSize=g[t.dataset.grp]+'px')}
 /* fonts for each language load when first needed; measure the labels again once they arrive */
 const SAMPLE={en:'Ag',zh:'Ag中',ms:'Ag',ta:'Agத'};let afterFonts=()=>{};
 function needFonts(all){if(!document.fonts)return;const t=all?'Ag中த':SAMPLE[lang];Promise.allSettled(['700 24px MapCond','700 24px MapCondSC','400 24px MapDisplay','900 24px MapSerifSC','500 24px MapBody','500 24px MapBodySC'].map(f=>document.fonts.load(f,t))).then(()=>{tags();afterFonts()})}
