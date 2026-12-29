@@ -121,7 +121,7 @@ const BOOTHS = {
   /* ----- Roots & Crafts Pavilion ----- */
   badge: {
     en:{ name:'Colour Your Own Badge', label:'Colour Your\nOwn Badge', about:'Choose a Chinese or Eurasian flower design, colour it in and make it into your own badge.' },
-    zh:{ name:'彩绘我的徽章', label:'彩绘\n我的徽章', about:'选一款华族或欧亚裔的花卉图案，涂上颜色，做成属于自己的徽章。' },
+    zh:{ name:'彩绘徽章', label:'彩绘\n徽章', about:'选一款华族或欧亚裔的花卉图案，涂上颜色，做成属于自己的徽章。' },
     ms:{ name:'Jom Warnakan Lencana Anda', label:'Jom Warnakan\nLencana Anda', about:'Pilih reka bentuk bunga Cina atau Serani, warnakannya dan jadikan lencana anda sendiri.' },
     ta:{ name:'உங்கள் சின்னத்திற்கு வண்ணமிடுங்கள்', label:'வண்ணச்\nசின்னம்', about:'சீன அல்லது யுரேசிய மலர் வடிவத்தைத் தேர்ந்தெடுத்து, வண்ணமிட்டு, உங்கள் சொந்தச் சின்னத்தை உருவாக்குங்கள்.' } },
   glitter: {
