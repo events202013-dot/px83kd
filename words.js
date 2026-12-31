@@ -127,7 +127,7 @@ const BOOTHS = {
   glitter: {
     en:{ name:'Rangoli Glitter Art', label:'Rangoli\nGlitter Art', about:'Wear a sparkling glitter tattoo inspired by Indian rangoli patterns.',
          fact:'The word rangoli means an array of colours in Sanskrit.', src:'National Heritage Board (NHB), Roots.gov.sg' },
-    zh:{ name:'Rangoli 闪粉彩绘', label:'Rangoli\n闪粉彩绘', about:'画上以印度 rangoli 图案为灵感的闪粉纹身。',
+    zh:{ name:'Rangoli 闪粉彩绘', label:'Rangoli\n闪粉彩绘', about:'以印度 rangoli 图案为灵感的闪粉身体彩绘艺术。',
          fact:'“Rangoli”在梵文里的意思是“一系列色彩”。', src:'国家文物局 (NHB) Roots.gov.sg' },
     ms:{ name:'Seni Rangoli', label:'Seni\nRangoli', about:'Seni hiasan badan yang diilhamkan corak hiasan Rangoli', fact:'Perkataan rangoli bermaksud susunan warna dalam bahasa Sanskrit.', src:'Lembaga Warisan Negara (NHB), Roots.gov.sg' },
     ta:{ name:'மின்னும் ரங்கோலிக் கலை', label:'மின்னும்\nரங்கோலிக்\nகலை', about:'ரங்கோலிக் கோலங்களால் ஈர்க்கப்பட்ட உடல் அலங்காரக் கலை.', fact:'ரங்கோலி என்ற சொல் சமஸ்கிருதத்தில் வண்ணங்களின் வரிசை என்று பொருள்படும்.', src:'தேசிய மரபுடைமைக் கழகம் (NHB), Roots.gov.sg' } },
